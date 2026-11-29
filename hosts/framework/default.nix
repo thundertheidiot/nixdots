@@ -145,6 +145,7 @@
     shell.enable = true;
 
     school.enable = true;
+    school.packetTracer = false;
 
     ssh.rootKey = true;
 

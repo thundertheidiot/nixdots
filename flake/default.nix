@@ -36,9 +36,9 @@
     in
     {
       devShells.default = pkgs.mkShell {
-        # shellHook = ''
-        #   ${config.pre-commit.installationScript}
-        # '';
+        shellHook = ''
+          export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/admin.age"
+        '';
 
         packages = with pkgs; [
           just
