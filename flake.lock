@@ -1403,11 +1403,11 @@
         "nixpkgs": "nixpkgs_15"
       },
       "locked": {
-        "lastModified": 1795954538,
-        "narHash": "sha256-hr+UKel7IiQsEDbWlrMHiSIjcHPTky3upuw9/tLdkUU=",
+        "lastModified": 1795988916,
+        "narHash": "sha256-LwWxNCuYlicn2ifHmHwZxg+V2Ybc9DtL8TVE8S7dobc=",
         "ref": "refs/heads/main",
-        "rev": "4cd2e86f5aef89e8f869a380cd585efd4ce89603",
-        "revCount": 61,
+        "rev": "1a0bf6812ed7ce7c89f612aee8d6bff2c7434032",
+        "revCount": 65,
         "type": "git",
         "url": "https://tangled.org/evil.nix.ee/nix-wine"
       },
