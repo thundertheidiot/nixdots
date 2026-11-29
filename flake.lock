@@ -1049,21 +1049,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-multiverse_2": {
-      "locked": {
-        "lastModified": 1795624153,
-        "narHash": "sha256-lLXuXL4Us1X26gOSCV5S4dKT7KXsbzEVrNv0VNFrrIE=",
-        "owner": "fzakaria",
-        "repo": "nixpkgs-multiverse",
-        "rev": "aef007415062953fe09eb989570186c3f9c2d8b5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "fzakaria",
-        "repo": "nixpkgs-multiverse",
-        "type": "github"
-      }
-    },
     "nixpkgs-stable": {
       "locked": {
         "lastModified": 1794872590,
@@ -1415,15 +1400,14 @@
     },
     "nixwine": {
       "inputs": {
-        "nixpkgs": "nixpkgs_15",
-        "nixpkgs-multiverse": "nixpkgs-multiverse_2"
+        "nixpkgs": "nixpkgs_15"
       },
       "locked": {
-        "lastModified": 1795807488,
-        "narHash": "sha256-Ljdj/Nl2kUx+FfsJ5JPCQ4+a9/CdWRvAGC7Jb0ZpXyU=",
+        "lastModified": 1795954538,
+        "narHash": "sha256-hr+UKel7IiQsEDbWlrMHiSIjcHPTky3upuw9/tLdkUU=",
         "ref": "refs/heads/main",
-        "rev": "d884d102dda66ef01a314c6b8bc1297045e0326d",
-        "revCount": 54,
+        "rev": "4cd2e86f5aef89e8f869a380cd585efd4ce89603",
+        "revCount": 61,
         "type": "git",
         "url": "https://tangled.org/evil.nix.ee/nix-wine"
       },

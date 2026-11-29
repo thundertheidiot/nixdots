@@ -2,13 +2,31 @@
 let
   winepkgs = pkgs.winepkgs;
   winelib = winepkgs.lib;
+
+  gamescope = winelib.wrappers.gamescope {
+    extraArgs = [
+      "-W"
+      "2560"
+      "-H"
+      "1440"
+      "-w"
+      "2560"
+      "-h"
+      "1440"
+      "-r"
+      "144"
+      "-f"
+      "--force-composition"
+      "--force-grab-cursor"
+    ];
+  };
 in
 {
   environment.systemPackages = [
     (winelib.protonApp {
       name = "beatsaber";
       proton = winepkgs.protonGE."10-34";
-      extraSteps = [
+      steps = [
         ''
           wine reg add "HKLM\\SOFTWARE\\Khronos\\OpenXR\\1" /v ActiveRuntime /t REG_SZ /d "C:\\openxr\\wineopenxr64.json" /f
         ''
@@ -39,23 +57,7 @@ in
     (winelib.protonApp {
       name = "aw2";
       proton = winepkgs.protonGE."11-5-x86_64";
-      wrapper = winelib.wrappers.gamescope {
-        extraArgs = [
-          "-W"
-          "2560"
-          "-H"
-          "1440"
-          "-w"
-          "2560"
-          "-h"
-          "1440"
-          "-r"
-          "144"
-          "-f"
-          "--force-composition"
-          "--force-grab-cursor"
-        ];
-      };
+      wrapper = gamescope;
       extraSetup = ''
         cd "/mnt/1tb_nvme/games/Alan Wake 2"
       '';
@@ -67,31 +69,14 @@ in
       extraSetup = ''
         cd "$HOME/Games/playrooms/Playrooms"
       '';
-      wrapper = winelib.wrappers.gamescope {
-        extraArgs = [
-          "-W"
-          "2560"
-          "-H"
-          "1440"
-          "-w"
-          "2560"
-          "-h"
-          "1440"
-          "-r"
-          "144"
-          "-f"
-          "--force-composition"
-          "--force-grab-cursor"
-        ];
-      };
+      wrapper = gamescope;
       command = ''"$HOME/Games/playrooms/Playrooms/Playrooms.exe"'';
     })
     (winelib.protonApp rec {
       name = "sh2vr";
-
       proton = winepkgs.protonGE."10-34";
 
-      extraSteps =
+      steps =
         let
           sh2uevr = pkgs.fetchzip {
             url = "https://github.com/jbusfield/SH2_UEVR/releases/download/v1.0.2/SHProto-Win64-Shipping.zip";
@@ -107,9 +92,11 @@ in
           '')
         ];
 
-      filespec = ''
+      writable = [
+        "
         drive_c/users/steamuser/AppData/Roaming/UnrealVRMod/SHProto-Win64-Shipping/config.txt
-      '';
+      "
+      ];
 
       extraSetup = ''
         export UMU_NO_PROTON=1
@@ -117,11 +104,14 @@ in
 
       wrapper = "vrhelper game";
 
+      # set up ts
+      # https://www.nexusmods.com/silenthill2/mods/42
+
       command =
         let
           uevr_afw = pkgs.fetchzip {
-            url = "https://github.com/PureDark/UEVR/releases/download/UEVR_AFW_v1.0-beta.3/UEVR-nightly_AFW_v1.0-beta.3.1.zip";
-            hash = "sha256-wzail7jGZZqlBm0vXwqUullTlgb/NCR53Yu3LpBbd4c=";
+            url = "https://github.com/PureDark/UEVR/releases/download/UEVR_AFW_v1.0-beta.6/UEVR-nightly_AFW_v1.0-beta.6.zip";
+            hash = "sha256-tQOvgkmRSafEPEeBtvlm9RrLShnJddLTwpax6+kCJvI=";
             stripRoot = false;
           };
         in

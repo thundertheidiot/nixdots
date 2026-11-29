@@ -34,6 +34,11 @@ in
         "thunder"
         "delta"
       ];
+      groups.matrix.members = [
+        "pikkukorppu"
+        "thunder"
+        "delta"
+      ];
       groups.unprivileged = { };
     };
 
@@ -46,7 +51,7 @@ in
       basicSecretFile = config.sops.secrets.kanidm_continuwuity.path;
       # the spn isn't a valid localpart
       preferShortUsername = true;
-      scopeMaps.users = [
+      scopeMaps.matrix = [
         "openid"
         "profile"
         "email"
