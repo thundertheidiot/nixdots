@@ -28,6 +28,10 @@ in
         displayName = "delta";
       };
 
+      persons.vir7ual = {
+        displayName = "vir7ual";
+      };
+
       groups.admins.members = [ "thunder" ];
       groups.users.members = [
         "pikkukorppu"
@@ -38,6 +42,7 @@ in
         "pikkukorppu"
         "thunder"
         "delta"
+        "vir7ual"
       ];
       groups.unprivileged = { };
     };
