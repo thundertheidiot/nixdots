@@ -88,12 +88,12 @@ in
     {
       # ui vhosts are set up below, into the vpn namespace
       meow.server.services = {
-        bazarr = { };
-        prowlarr = { };
         qbittorrent.internal = "torrent";
-        radarr = { };
         slskd.internal = "soulseek";
         sonarr.protect = [ "admins" ];
+        radarr.protect = [ "admins" ];
+        bazarr.protect = [ "admins" ];
+        prowlarr.protect = [ "admins" ];
       };
 
       nixflix = {

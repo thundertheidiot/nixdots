@@ -19,6 +19,7 @@ pkgs.writeShellApplication {
     python3
     wireguard-tools
     sops
+    age
     qrencode
   ];
   text = ''

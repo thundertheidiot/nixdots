@@ -87,7 +87,7 @@ in
       preferShortUsername = true;
       # forgejo doesn't do pkce as a client
       allowInsecureClientDisablePkce = true;
-      scopeMaps.admins = [
+      scopeMaps.users = [
         "openid"
         "email"
         "profile"

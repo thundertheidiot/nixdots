@@ -57,16 +57,34 @@ creation_rules:
           - *admin
           - *vps
           - *server
-  - path_regex: infra/wireguard/private/(framework|desktop|phone)$
+  - path_regex: infra/wireguard/private/(phone|delta)$
+    key_groups:
+      - age:
+          - *admin
+  - path_regex: infra/wireguard/private/desktop$
     key_groups:
       - age:
           - *admin
           - *desk
+  - path_regex: infra/wireguard/private/framework$
+    key_groups:
+      - age:
+          - *admin
           - *framework
-  - path_regex: infra/wireguard/psk/(framework|desktop|phone)$
+  - path_regex: infra/wireguard/psk/(phone|delta)$
+    key_groups:
+      - age:
+          - *admin
+          - *vps
+  - path_regex: infra/wireguard/psk/desktop$
     key_groups:
       - age:
           - *admin
           - *desk
+          - *vps
+  - path_regex: infra/wireguard/psk/framework$
+    key_groups:
+      - age:
+          - *admin
           - *framework
           - *vps

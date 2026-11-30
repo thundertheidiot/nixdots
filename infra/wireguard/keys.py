@@ -44,6 +44,21 @@ def pubkey(private):
     return key(run(["wg", "pubkey"], (private + "\n").encode("ascii")))
 
 
+def unlock_identity():
+    # passphrase protected identity files: ask once here, sops would prompt on every call with hidden stderr
+    path = os.environ.get("SOPS_AGE_KEY_FILE")
+    if not path or "SOPS_AGE_KEY" in os.environ:
+        return
+    with open(path, "rb") as file:
+        head = file.read(64)
+    if head.startswith(b"age-encryption.org") or head.startswith(b"-----BEGIN AGE ENCRYPTED FILE-----"):
+        result = subprocess.run(["age", "-d", path], stdout=subprocess.PIPE)
+        if result.returncode:
+            raise Error("Could not decrypt the age identity file")
+        os.environ["SOPS_AGE_KEY"] = result.stdout.decode("utf-8")
+        del os.environ["SOPS_AGE_KEY_FILE"]
+
+
 def read_json(path):
     try:
         return json.loads(path.read_bytes())
@@ -229,6 +244,8 @@ def main():
     if args.command in {"rotate", "config"} and args.name not in network["peers"]:
         raise Error(f"Unknown peer: {args.name}")
     directory = root
+    if args.command in {"rotate", "config"}:
+        unlock_identity()
     # Keep the lock file: unlinking a flock file lets waiters lock different inodes.
     with (root / ".keys.lock").open("a") as lock:
         try:
