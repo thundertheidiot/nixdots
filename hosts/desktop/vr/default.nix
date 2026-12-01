@@ -26,6 +26,39 @@ let
         # drags in v4l-utils with a 32-bit qt6
         librealsense = null;
       };
+
+  enable_vr_mode = pkgs.writeShellApplication {
+    name = "enable_vr_mode";
+    runtimeInputs = [
+      pkgs.fd
+    ];
+    text = ''
+      # find card with the power performance file (skips igpu)
+      card="$(fd --absolute-path --type symlink 'card[0-9]$' /sys/class/drm -x sh -c 'test -f "{}/device/pp_power_profile_mode" && echo "{}"' | head -n 1)"
+
+      [ "$(cat "$card/device/power_dpm_force_performance_level")" = "manual" ] && \
+        grep -q ' VR\*' "$card/device/pp_power_profile_mode" && exit 0
+
+      echo "manual" > "$card/device/power_dpm_force_performance_level"
+
+      vr_profile=$(cat "$card/device/pp_power_profile_mode" | grep ' VR ' | awk '{ print $1; }')
+      echo "$vr_profile" > "$card/device/pp_power_profile_mode"
+    '';
+  };
+
+  disable_vr_mode = pkgs.writeShellApplication {
+    name = "disable_vr_mode";
+    runtimeInputs = [
+      pkgs.fd
+    ];
+    text = ''
+      # find card with the power performance file (skips igpu)
+      card="$(fd --absolute-path --type symlink 'card[0-9]$' /sys/class/drm -x sh -c 'test -f "{}/device/pp_power_profile_mode" && echo "{}"' | head -n 1)"
+
+      echo "auto" > "$card/device/power_dpm_force_performance_level"
+      echo 0 > "$card/device/pp_power_profile_mode"
+    '';
+  };
 in
 {
   config = lib.mkMerge [
@@ -46,6 +79,21 @@ in
         U_PACING_APP_USE_MIN_FRAME_PERIOD = "1";
         WMR_HANDTRACKING = "0";
       };
+    }
+    # passwordless sudo for the sysfs power scripts
+    {
+      security.sudo-rs.extraRules = [
+        {
+          users = [ "thunder" ];
+          commands = map (cmd: {
+            command = getExe cmd;
+            options = [ "NOPASSWD" ];
+          }) [
+            enable_vr_mode
+            disable_vr_mode
+          ];
+        }
+      ];
     }
     # utils
     (homeModule {
@@ -127,40 +175,6 @@ in
 
           text =
             let
-              enable_vr_mode = pkgs.writeShellApplication {
-                name = "enable_vr_mode";
-                runtimeInputs = [
-                  pkgs.fd
-                ];
-                text = ''
-                  # find card with the power performance file (skips igpu)
-                  card="$(fd --absolute-path --type symlink 'card[0-9]$' /sys/class/drm -x sh -c 'test -f "{}/device/pp_power_profile_mode" && echo "{}"' | head -n 1)"
-
-
-                  [ "$(cat "$card/device/power_dpm_force_performance_level")" = "manual" ] && \
-                    grep -q ' VR\*' "$card/device/pp_power_profile_mode" && exit 0
-
-                  echo "manual" > "/sys/class/drm/$card/device/power_dpm_force_performance_level"
-
-                  vr_profile=$(cat "/sys/class/drm/$card/device/pp_power_profile_mode" | grep ' VR ' | awk '{ print $1; }')
-                  echo "$vr_profile" > "/sys/class/drm/$card/device/pp_power_profile_mode"
-                '';
-              };
-
-              disable_vr_mode = pkgs.writeShellApplication {
-                name = "enable_vr_mode";
-                runtimeInputs = [
-                  pkgs.fd
-                ];
-                text = ''
-                  # find card with the power performance file (skips igpu)
-                  card="$(fd --absolute-path --type symlink 'card[0-9]$' /sys/class/drm -x sh -c 'test -f "{}/device/pp_power_profile_mode" && echo "{}"' | head -n 1)"
-
-                  echo "auto" > "/sys/class/drm/$card/device/power_dpm_force_performance_level"
-                  echo 0 > "/sys/class/drm/$card/device/pp_power_profile_mode"
-                '';
-              };
-
               mkRuntime =
                 runtime:
                 pkgs.writeText "openvrpaths.vrpath" (
@@ -275,7 +289,7 @@ in
                   esac
                   ;;
                 disable)
-                  sudo ${disable_vr_mode}
+                  sudo "${getExe disable_vr_mode}"
                   ;;
                 *)
                   echo "invalid argument"

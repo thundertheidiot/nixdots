@@ -19,15 +19,15 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "soulbeet";
-  version = "0.10.0";
+  version = "1.0.0-alpha-4";
 
   src = fetchFromGitHub {
     owner = "terry90";
     repo = "soulbeet";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-unYfaKvlGpiT4ZH67xKrnAdgTU9VYsm6ZARAfhRUlGs=";
+    hash = "sha256-MhCZm4XVJxcraevMgyOfQ8LKZc/8PVAgp60rKodsq8A=";
   };
-  cargoHash = "sha256-zzoMRIiOd51Goq+AqdFjgllK2p0aM8DY1m0/luMJbHo=";
+  cargoHash = "sha256-ZgYPz6GktRLFM+BkVuswDCuccZmkCr3rLnmMJa1VkCo=";
 
   nativeBuildInputs = [
     pkg-config
@@ -42,6 +42,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     openssl
     sqlite
+  ];
+  # desktop crate needs gtk
+  cargoTestFlags = [
+    "--workspace"
+    "--exclude"
+    "desktop"
+  ];
+  # helper env is cleared, no sleep on path in the sandbox
+  checkFlags = [
+    "--skip=ytdlp::protocol::tests::a_helper_that_hangs_times_out_and_its_group_is_killed"
+    "--skip=ytdlp::protocol::tests::a_dropped_call_kills_the_helpers_group"
   ];
   nativeCheckInputs = [
     python3

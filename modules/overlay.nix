@@ -47,9 +47,7 @@
               ];
             });
 
-        sodexobot = inputs.sodexobot.packages.${final.stdenv.hostPlatform.system}.default;
         leptos-kotiboksi = inputs.leptos-kotiboksi.packages.${final.stdenv.hostPlatform.system}.default;
-        meowdzbot = inputs.meowdzbot.packages.${final.stdenv.hostPlatform.system}.default;
         kissasome =
           inputs.kissasome.packages.${final.stdenv.hostPlatform.system}.default.overrideAttrs
             (old: {

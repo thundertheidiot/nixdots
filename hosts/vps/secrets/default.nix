@@ -37,18 +37,8 @@
         format = "dotenv";
       };
 
-      sodexobot_env = {
-        sopsFile = ./sodexobot.env;
-        format = "dotenv";
-      };
-
       vaultwarden_env = {
         sopsFile = ./vaultwarden.env;
-        format = "dotenv";
-      };
-
-      meowdzbot_env = {
-        sopsFile = ./meowdzbot.env;
         format = "dotenv";
       };
 

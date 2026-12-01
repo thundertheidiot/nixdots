@@ -83,15 +83,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/main";
-    sodexobot = {
-      url = "github:thundertheidiot/sodexobot";
-    };
     leptos-kotiboksi = {
       url = "github:thundertheidiot/leptos-kotiboksi";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    meowdzbot = {
-      url = "github:thundertheidiot/meowdzbot";
     };
     kissasome = {
       url = "github:thundertheidiot/kissasome";

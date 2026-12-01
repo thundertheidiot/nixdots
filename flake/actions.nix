@@ -511,20 +511,15 @@
             needs = [ "update-lockfile" ];
             strategy.matrix.target =
               let
-                inherit (lib) concatStringsSep;
+                # inherit (lib) concatStringsSep;
                 hostPackage = h: p: "nixosConfigurations.${h}.pkgs.${p}";
-                join = concatStringsSep " ";
+                # join = concatStringsSep " ";
 
                 vpsPackage = hostPackage "vps";
-                vpsPkgs = map vpsPackage;
                 # frameworkPackage = hostPackage "framework";
                 # fwPkgs = map frameworkPackage;
               in
               [
-                (join (vpsPkgs [
-                  "meowdzbot"
-                  "sodexobot"
-                ]))
                 (vpsPackage "leptos-kotiboksi")
                 # (join (fwPkgs ["krita" "blender"]))
               ];

@@ -10,7 +10,6 @@ in
 {
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
-    # ./meowdzbot.nix
     ./disko.nix
     ./dns.nix
     ./freshrss.nix
@@ -21,7 +20,6 @@ in
     ./monitoring
     ./nya.nix
     ./secrets
-    ./sodexobot.nix
     ./static.nix
     # ./urlwatch.nix
     ./website.nix

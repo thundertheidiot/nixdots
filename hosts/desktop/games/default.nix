@@ -22,7 +22,12 @@ let
   };
 in
 {
-  environment.systemPackages = [
+  imports = [
+    ./silent-hill-2/sh2vr.nix
+    ./silent-hill-2/sh2vr-afw.nix
+  ];
+
+  config.environment.systemPackages = [
     (winelib.protonApp {
       name = "beatsaber";
       proton = winepkgs.protonGE."10-34";
@@ -71,55 +76,6 @@ in
       '';
       wrapper = gamescope;
       command = ''"$HOME/Games/playrooms/Playrooms/Playrooms.exe"'';
-    })
-    (winelib.protonApp rec {
-      name = "sh2vr";
-      proton = winepkgs.protonGE."10-34";
-
-      steps =
-        let
-          sh2uevr = pkgs.fetchzip {
-            url = "https://github.com/jbusfield/SH2_UEVR/releases/download/v1.0.2/SHProto-Win64-Shipping.zip";
-            stripRoot = false;
-            hash = "sha256-C6Vo0+ZR9LIKTZKp9MxhHj/nbAiJBQO6T7hOS8liMgo=";
-          };
-        in
-        [
-          (winelib.winetricks "dotnetdesktop6")
-          (pkgs.writeShellScript "installuevrprofile" ''
-            mkdir -p "$WINEPREFIX/drive_c/users/steamuser/AppData/Roaming/UnrealVRMod/SHProto-Win64-Shipping"
-            cp -r ${sh2uevr}/* "$WINEPREFIX/drive_c/users/steamuser/AppData/Roaming/UnrealVRMod/SHProto-Win64-Shipping/"
-          '')
-        ];
-
-      writable = [
-        "
-        drive_c/users/steamuser/AppData/Roaming/UnrealVRMod/SHProto-Win64-Shipping/config.txt
-      "
-      ];
-
-      extraSetup = ''
-        export UMU_NO_PROTON=1
-      '';
-
-      wrapper = "vrhelper game";
-
-      # set up ts
-      # https://www.nexusmods.com/silenthill2/mods/42
-
-      command =
-        let
-          uevr_afw = pkgs.fetchzip {
-            url = "https://github.com/PureDark/UEVR/releases/download/UEVR_AFW_v1.0-beta.6/UEVR-nightly_AFW_v1.0-beta.6.zip";
-            hash = "sha256-tQOvgkmRSafEPEeBtvlm9RrLShnJddLTwpax6+kCJvI=";
-            stripRoot = false;
-          };
-        in
-        pkgs.writeShellScript "run" ''
-          "${proton}/proton" runinprefix "/mnt/1tb_nvme/games/Silent Hill 2/SHProto.exe" &
-          sleep 5
-          "${proton}/proton" runinprefix "${uevr_afw}/UEVRInjector.exe"
-        '';
     })
   ];
 }

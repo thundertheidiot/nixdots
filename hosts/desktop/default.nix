@@ -8,7 +8,7 @@
 {
   imports = [
     ./vr
-    ./games.nix
+    ./games
     ./wireguard.nix
     # ./firedragon.nix
     inputs.nixos-hardware.nixosModules.common-pc-ssd

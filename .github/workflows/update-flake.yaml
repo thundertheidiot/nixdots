@@ -35,7 +35,6 @@ jobs:
     strategy:
       matrix:
         target:
-        - nixosConfigurations.vps.pkgs.meowdzbot nixosConfigurations.vps.pkgs.sodexobot
         - nixosConfigurations.vps.pkgs.leptos-kotiboksi
   create-pr:
     needs:
