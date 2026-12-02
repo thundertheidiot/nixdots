@@ -8,6 +8,7 @@ in
     (mkSh2vr {
       name = "sh2vr-afw";
       renderingMethod = 3;
+      resolutionScale = "1.0";
       extraCvars = ''
 
         # dlss

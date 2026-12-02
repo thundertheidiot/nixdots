@@ -177,7 +177,8 @@ let
     local ui = require("libs/ui")
 
     local DOUBLE_CLICK, PULSE = 0.4, 0.15
-    local left, right, lastUp, sprintUntil = nil, nil, -1, -1
+    local EDGE, EDGE_RELEASE = 20000, 14000
+    local left, right, turn, lastUp, sprintUntil = nil, nil, 0, -1, -1
 
     local function direction(x, y)
       if math.abs(x) > math.abs(y) then return x > 0 and "right" or "left" end
@@ -202,14 +203,19 @@ let
         right = direction(pad.sThumbRX, pad.sThumbRY)
       end
 
+      -- snap turn on touching the edge, once until the thumb leaves it
+      local rx, ry = pad.sThumbRX, pad.sThumbRY
+      if turn * rx < EDGE_RELEASE then turn = 0 end
+      if turn == 0 and not rightClick and math.abs(rx) > EDGE and math.abs(rx) > math.abs(ry) then
+        turn = rx > 0 and 1 or -1
+      end
+
       -- touch still works as a stick in menus
       if rightClick or not ui.isRemapDisabled() then
-        pad.sThumbRX = 0
+        pad.sThumbRX = turn * 32767
         pad.sThumbRY = 0
       end
 
-      if right == "left" then pad.sThumbRX = -32767 end
-      if right == "right" then pad.sThumbRX = 32767 end
       if right == "down" then utils.pressButton(state, XINPUT_GAMEPAD_B) end
       if right == "up" then utils.pressButton(state, XINPUT_GAMEPAD_X) end
 
@@ -274,6 +280,7 @@ in
   proton ? protonCachy,
   extraCvars ? "",
   renderingMethod,
+  resolutionScale ? "0.8",
   extraSteps ? [ ],
   registry ? { },
   gameEnv ? "",
@@ -303,7 +310,7 @@ winelib.protonApp {
     export PROTON_FSR4_UPGRADE=0
 
     sed -i \
-      -e 's/^OpenXR_ResolutionScale=[0-9.]*/OpenXR_ResolutionScale=0.800000/' \
+      -e 's/^OpenXR_ResolutionScale=[0-9.]*/OpenXR_ResolutionScale=${resolutionScale}/' \
       -e 's/^VR_RenderingMethod=[0-9]*/VR_RenderingMethod=${toString renderingMethod}/' \
       -e 's/^VR_GhostingFix=[a-z]*/VR_GhostingFix=true/' \
       -e 's/^FrameworkConfig_MenuKey=[0-9]*/FrameworkConfig_MenuKey=123/' \
