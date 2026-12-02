@@ -20,9 +20,13 @@ let
     removeAttrs
     getExe
     getExe'
+    optionalAttrs
     ;
 
   cfg = config.meow.server.matrix;
+  inherit (config.meow.server) ntfy;
+  ntfyUrl = "https://${ntfy.domain}";
+  upstreamSableConfig = removeAttrs (importJSON "${inputs.sable}/static/config.json") [ "$schema" ];
 in
 {
   options = {
@@ -323,15 +327,24 @@ in
       services.nginx.virtualHosts."matrix.${cfg.domain}" = {
         root = pkgs.sable.override {
           # upstream defaults keep push, embeds and gifs working
-          conf = removeAttrs (importJSON "${inputs.sable}/static/config.json") [ "$schema" ] // {
-            homeserverList = [ cfg.domain ];
-            defaultHomeserver = 0;
-            allowCustomHomeservers = true;
-            featuredCommunities.servers = [
-              cfg.domain
-              "matrix.org"
-            ];
-          };
+          conf =
+            upstreamSableConfig
+            // {
+              homeserverList = [ cfg.domain ];
+              defaultHomeserver = 0;
+              allowCustomHomeservers = true;
+              featuredCommunities.servers = [
+                cfg.domain
+                "matrix.org"
+              ];
+            }
+            // optionalAttrs ntfy.enable {
+              # unifiedpush through our own ntfy instead of upstream's
+              pushNotificationDetails = upstreamSableConfig.pushNotificationDetails // {
+                unifiedPushGatewayUrl = "${ntfyUrl}/_matrix/push/v1/notify";
+                unifiedPushEmbeddedServerUrl = ntfyUrl;
+              };
+            };
         };
 
         # spa fallback from adapter-static

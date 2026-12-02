@@ -72,6 +72,8 @@ in
         matrix.enable = true;
         matrix.domain = "meowcloud.net";
         matrix.whatsapp.enable = true;
+        ntfy.enable = true;
+        ntfy.domain = "ntfy.meowcloud.net";
 
         certificates = [
           "kotiboksi.xyz"

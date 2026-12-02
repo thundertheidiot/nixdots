@@ -6,6 +6,7 @@
 }:
 let
   inherit (mlib) mkOpt;
+  inherit (lib) optional;
   inherit (lib.types) listOf attrs;
 in
 {
@@ -73,6 +74,16 @@ in
             ];
           }
         ]
+        ++ optional config.services.ntfy-sh.enable {
+          name = "ntfy (push)";
+          group = "VPS";
+          url = "http://${config.services.ntfy-sh.settings.listen-http}/v1/health";
+          interval = "30s";
+          conditions = [
+            "[STATUS] == 200"
+            "[BODY].healthy == true"
+          ];
+        }
         ++ config.meow.server.gatus;
       };
     };

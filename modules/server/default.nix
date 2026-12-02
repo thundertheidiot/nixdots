@@ -22,6 +22,7 @@ in
     ./forgejo.nix
     ./matrix
     ./mumble.nix
+    ./ntfy.nix
     ./prosody
     ./radio.nix
     ./services.nix
