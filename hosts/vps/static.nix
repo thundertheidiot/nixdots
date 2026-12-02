@@ -18,6 +18,7 @@ let
   # e.g. private = ./secrets/static-private.htpasswd;
   protected = {
     "treenaus/ohjelmoitavat" = ./secrets/static-ohjelmoitavat.htpasswd;
+    "treenaus/fysiikka" = ./secrets/static-ohjelmoitavat.htpasswd;
   };
 
   secretName = dir: "static_htpasswd_${replaceStrings [ "/" ] [ "_" ] dir}";
