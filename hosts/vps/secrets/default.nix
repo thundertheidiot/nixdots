@@ -1,6 +1,12 @@
 { ... }: {
   config = {
     sops.secrets = {
+      root_passwd = {
+        sopsFile = ./root_passwd;
+        format = "binary";
+        neededForUsers = true;
+      };
+
       coturn_secret = {
         sopsFile = ./coturn-secret;
         owner = "turnserver";

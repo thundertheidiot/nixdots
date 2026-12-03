@@ -1,4 +1,5 @@
 {
+  config,
   infra,
   lib,
   modulesPath,
@@ -32,7 +33,8 @@ in
     system.stateVersion = "25.05";
     time.timeZone = "Europe/Helsinki";
 
-    users.users.root.hashedPassword = "!";
+    users.mutableUsers = false;
+    users.users.root.hashedPasswordFile = config.sops.secrets.root_passwd.path;
     hardware.enableRedistributableFirmware = false;
 
     meow = {
