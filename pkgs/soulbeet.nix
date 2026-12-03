@@ -19,15 +19,15 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "soulbeet";
-  version = "1.0.0-alpha-4";
+  version = "1.0.0-alpha-6";
 
   src = fetchFromGitHub {
     owner = "terry90";
     repo = "soulbeet";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MhCZm4XVJxcraevMgyOfQ8LKZc/8PVAgp60rKodsq8A=";
+    hash = "sha256-y6OTXQvnRp/MEcQd64TT4oPLDEIdfNX20Mv/LQRGzug=";
   };
-  cargoHash = "sha256-ZgYPz6GktRLFM+BkVuswDCuccZmkCr3rLnmMJa1VkCo=";
+  cargoHash = "sha256-8jVNktKVESALUak7NyGZhVFrh0g2APWb9LCbbLnAoQU=";
 
   nativeBuildInputs = [
     pkg-config
