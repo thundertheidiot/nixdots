@@ -1,6 +1,5 @@
 {
   config,
-  infra,
   mlib,
   lib,
   ...
@@ -25,16 +24,9 @@ in
       ];
     };
 
-    # admin panel only over wireguard
+    # admin panel disabled, no ADMIN_TOKEN in the env file
     services.nginx.virtualHosts = genAttrs vaultwarden.expose (_: {
-      locations."/admin" = {
-        proxyPass = "http://127.0.0.1:${toString vaultwarden.port}";
-        recommendedProxySettings = true;
-        extraConfig = ''
-          allow ${infra.networks.wg.cidr};
-          deny all;
-        '';
-      };
+      locations."/admin".return = "404";
     });
 
     meow.impermanence.directories = [
