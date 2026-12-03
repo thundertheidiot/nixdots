@@ -147,6 +147,23 @@ in
         );
       };
     }
+    # https://continuwuity.org/guides/dns
+    {
+      services.resolved.enable = false;
+
+      # also takes over resolv.conf
+      services.unbound = {
+        enable = true;
+        settings.server = {
+          msg-cache-size = "64m";
+          rrset-cache-size = "64m";
+          discard-timeout = 4800;
+          serve-expired = true;
+        };
+      };
+
+      services.matrix-continuwuity.settings.global.dns_cache_entries = 0;
+    }
     # rocksdb archives wals it never reads, on btrfs each one pins its whole fallocated extent
     {
       systemd.services.continuwuity-wal-archive-clean = {
