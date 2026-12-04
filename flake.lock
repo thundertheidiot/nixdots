@@ -824,6 +824,26 @@
         "type": "github"
       }
     },
+    "meowbot": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796399919,
+        "narHash": "sha256-046NR3h6OglyRJg9lIQDgN/1podxONrQ+Ne/aVKq/kc=",
+        "owner": "thundertheidiot",
+        "repo": "meowbot",
+        "rev": "cc629c25155ba263bc2fd70f2c7366701d13eb61",
+        "type": "github"
+      },
+      "original": {
+        "owner": "thundertheidiot",
+        "repo": "meowbot",
+        "type": "github"
+      }
+    },
     "mkdocs-catppuccin": {
       "flake": false,
       "locked": {
@@ -1469,6 +1489,7 @@
         "home-manager": "home-manager_3",
         "kissasome": "kissasome",
         "leptos-kotiboksi": "leptos-kotiboksi",
+        "meowbot": "meowbot",
         "naersk": "naersk",
         "nixflix": "nixflix",
         "nixos-hardware": "nixos-hardware",

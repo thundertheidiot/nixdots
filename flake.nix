@@ -92,5 +92,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.rust-overlay.follows = "rust-overlay";
     };
+
+    meowbot = {
+      url = "github:thundertheidiot/meowbot";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 }

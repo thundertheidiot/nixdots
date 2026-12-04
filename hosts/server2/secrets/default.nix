@@ -37,6 +37,11 @@
         format = "yaml";
         key = "admin-password";
       };
+
+      meowbot_token = {
+        sopsFile = ./meowbot_token;
+        format = "binary";
+      };
     };
   };
 }
