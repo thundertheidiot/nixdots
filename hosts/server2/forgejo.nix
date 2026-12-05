@@ -73,6 +73,10 @@ in
         ROOT_URL = "https://${names.forgejo}/";
         HTTP_ADDR = "127.0.0.1";
         HTTP_PORT = 3001;
+
+        ENABLE_INTERNAL_SIGNIN = false;
+        DISABLE_REGISTRATION = true;
+        ENABLE_OPENID_SIGNUP = true;
       };
     };
 

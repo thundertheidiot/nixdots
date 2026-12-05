@@ -179,9 +179,9 @@ in
           };
 
           bar.default = {
-            start = [ "workspaces" ];
+            start = [ "workspaces" ] ++ map (widget: widget.instance) widgetInstances;
             center = [ "clock" ];
-            end = map (widget: widget.instance) widgetInstances ++ [
+            end = [
               "network"
               "noctalia/screen_recorder:recorder"
               "notifications"

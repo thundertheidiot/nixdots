@@ -15,6 +15,7 @@
     ./homepage.nix
     ./jellyfin.nix
     ./kanidm.nix
+    ./meowbot.nix
     ./metube.nix
     ./monitoring
     ./navidrome.nix

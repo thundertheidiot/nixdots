@@ -9,6 +9,7 @@
 let
   inherit (lib)
     concatStringsSep
+    elem
     escapeShellArg
     genAttrs
     getExe
@@ -307,6 +308,12 @@ in
               proxy_request_buffering off;
               client_max_body_size 0;
             '';
+          };
+          # arrs check the api key themselves
+          locations."/api/" = mkIf (elem name arrNames) {
+            proxyPass = "http://${namespaceAddress}:${toString port}";
+            recommendedProxySettings = true;
+            extraConfig = "auth_request off;";
           };
         }
       ) uiPorts;
