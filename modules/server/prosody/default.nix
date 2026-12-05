@@ -33,6 +33,11 @@ in
       mainDomain = head cfg.xmppDomains;
       subd = d: s: "${s}.${d}";
       msubd = subd mainDomain;
+      extraNames = map msubd [
+        "chat"
+        "share"
+        "proxy"
+      ];
     in
     {
       meow.server.certificates = cfg.xmppDomains;
@@ -43,11 +48,7 @@ in
           reloadServices = [ "prosody.service" ];
         }))
         {
-          "${mainDomain}".extraDomainNames = map msubd [
-            "chat"
-            "share"
-            "proxy"
-          ];
+          "${mainDomain}".extraDomainNames = extraNames;
         }
       ];
 
@@ -74,8 +75,13 @@ in
         config.services.prosody.settings.c2s_direct_tls_ports
         ++ config.services.prosody.settings.s2s_direct_tls_ports;
 
-      services.nginx.virtualHosts =
-        recursiveUpdate
+      services.nginx.virtualHosts = mkMerge [
+        # only for http-01 validation of the extra names
+        (genAttrs extraNames (_: {
+          useACMEHost = mainDomain;
+        }))
+
+        (recursiveUpdate
           {
             "${mainDomain}" = {
               locations."/http-bind" = {
@@ -131,7 +137,9 @@ in
                 };
               }) cfg.xmppDomains
             )
-          );
+          )
+        )
+      ];
 
       services.prosody = {
         enable = true;

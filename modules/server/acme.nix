@@ -33,6 +33,16 @@ in
         defaults = {
           email = "thundertheidiot@proton.me";
           group = "acme";
+          keyType = "ec384";
+
+          extraLegoRunFlags = [
+            "--preferred-chain"
+            "ISRG Root X2"
+          ];
+          extraLegoRenewFlags = [
+            "--preferred-chain"
+            "ISRG Root X2"
+          ];
         };
 
         # staging environment
