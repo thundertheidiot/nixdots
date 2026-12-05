@@ -84,6 +84,8 @@ in
           allow = true;
           default = true;
           require = true;
+          # oidc disables /login, create the bot device through the appservice api
+          msc4190 = true;
 
           pickle_key = "$PICKLE_KEY";
         };
