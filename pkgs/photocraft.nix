@@ -4,11 +4,11 @@
 }:
 buildFHSEnv (
   let
-    version = "0.24.1";
+    version = "0.24.2";
 
     photocraft = fetchzip {
       url = "https://github.com/storytold/photocraft/releases/download/v${version}/photocraft-${version}-linux-x86_64.tar.gz";
-      hash = "sha256-RtmZYBG6kjoVa0LyfibCdN3aAqF5YybKPGVTI/voBFI=";
+      hash = "sha256-Eu1fyKBPTfoJHDh8dn7FzDD4YBxPK+SsqvsFZFLQyDo=";
     };
   in
   {
