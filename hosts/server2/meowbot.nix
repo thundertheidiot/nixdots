@@ -34,7 +34,10 @@ in
         };
 
         bot = {
-          prefixes = [ "/" ];
+          prefixes = [
+            "!"
+            "/"
+          ];
           allowed_users = [ ":meowcloud.net" ];
           admins = [ "@thunder:meowcloud.net" ];
           autojoin = true;
@@ -48,12 +51,17 @@ in
           prowlarr = arr "prowlarr" 9696;
           # bridge address is in qbit's auth whitelist
           qbittorrent.url = "http://${namespaceAddress}:8080";
+          navidrome.url = "http://127.0.0.1:4533";
         };
 
         plugins = {
           metube.audio_format = "mp3";
-          radarr.minimum_availability = "released";
-          qbittorrent.notify_rooms = [ "!g86gyxkyU1Lu7Lm8bvWS4J5wgEQAtB6CMwl_wolIrx0" ];
+          radarr = {
+            minimum_availability = "released";
+            web_url = "https://radarr.nya.meowcloud.net";
+          };
+          sonarr.web_url = "https://sonarr.nya.meowcloud.net";
+          music.api_key_file = "${creds}/navidrome";
         };
       };
     };
@@ -63,11 +71,15 @@ in
         "airvpn.service"
         "metube.service"
       ];
-      serviceConfig.LoadCredential = map (n: "${n}:/run/media-stack/secrets/${n}-api-key") [
-        "radarr"
-        "sonarr"
-        "prowlarr"
-      ];
+      serviceConfig.LoadCredential =
+        (map (n: "${n}:/run/media-stack/secrets/${n}-api-key") [
+          "radarr"
+          "sonarr"
+          "prowlarr"
+        ])
+        ++ [
+          "navidrome:${config.sops.secrets.meowbot_navidrome_token.path}"
+        ];
     };
   };
 }

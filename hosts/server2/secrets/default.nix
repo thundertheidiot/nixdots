@@ -42,6 +42,11 @@
         sopsFile = ./meowbot_token;
         format = "binary";
       };
+
+      meowbot_navidrome_token = {
+        sopsFile = ./meowbot_navidrome_token;
+        format = "binary";
+      };
     };
   };
 }
