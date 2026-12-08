@@ -33,11 +33,10 @@ in
     (mkIf (cfg != "none") {
       hardware.graphics.enable = true;
       hardware.graphics.enable32Bit = config.meow.gaming.enable;
+      environment.systemPackages = [ pkgs.nvtop ];
     })
     (mkIf (cfg == "intel") {
       boot.initrd.kernelModules = [ "i915" ];
-
-      environment.systemPackages = [ pkgs.nvtopPackages.intel ];
 
       hardware.graphics.extraPackages = with pkgs; [
         intel-media-driver
@@ -55,7 +54,6 @@ in
 
       environment.systemPackages = with pkgs; [
         lact
-        nvtopPackages.amd
       ];
 
       services.lact.enable = true;
