@@ -9,6 +9,10 @@ creation_rules:
     key_groups:
       - age:
           - *admin
+  - path_regex: infra/hetzner\.env$
+    key_groups:
+      - age:
+          - *admin
   - path_regex: infra/(porkbun\.env|kanidm\.yaml)$
     key_groups:
       - age:

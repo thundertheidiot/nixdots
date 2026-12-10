@@ -21,6 +21,7 @@ in
     ./nya.nix
     ./secrets
     ./static.nix
+    ./mail.nix
     # ./urlwatch.nix
     ./website.nix
     ./wireguard.nix
@@ -104,8 +105,6 @@ in
     system.disableInstallerTools = true;
     # nixdots-behind asks for the running revision
     system.tools.nixos-version.enable = true;
-
-    # mailserver.stateVersion = 3;
 
     networking.useNetworkd = true;
     systemd.network.enable = true;

@@ -17,7 +17,10 @@ in
 
       persons.thunder = {
         displayName = "thunder";
-        mailAddresses = [ "thundertheidiot@proton.me" ];
+        mailAddresses = [
+          "thundertheidiot@proton.me"
+          "thunder@meowcloud.net"
+        ];
       };
 
       persons.pikkukorppu = {
@@ -45,6 +48,8 @@ in
         "vir7ual"
       ];
       groups.unprivileged = { };
+      # linked group of the mail ldap application
+      groups.mail_users.members = [ "thunder" ];
     };
 
     # continuwuity runs on the vps, its side is in the matrix module
@@ -97,6 +102,11 @@ in
           ${policy} credential-type-minimum idm_all_persons any -D idm_admin
           ${policy} enable admins -D idm_admin
           ${policy} credential-type-minimum admins mfa -D idm_admin
+
+          # mail binds over ldap with application passwords, mail-ldap searches with an api token
+          ${kanidm} system application create mail Mail mail_users -D idm_admin || true
+          ${kanidm} service-account create mail-ldap "Mail LDAP" idm_admins -D idm_admin || true
+          ${kanidm} group add-members idm_people_pii_read mail-ldap -D idm_admin
         '';
       };
   };

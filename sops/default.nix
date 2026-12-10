@@ -66,6 +66,7 @@ in
       meow.sops.secrets."kanidm_continuwuity" = kanidmSecret "continuwuity" "kanidm";
       meow.sops.secrets."kanidm_oauth2_proxy" = kanidmSecret "oauth2-proxy" "kanidm";
       meow.sops.secrets."oauth2_proxy_cookie" = kanidmSecret "oauth2-proxy-cookie" "root";
+      meow.sops.secrets."kanidm_mail_ldap" = kanidmSecret "mail-ldap" "root";
     }
     {
       sops.secrets = filterAttrs (

@@ -68,6 +68,7 @@ in
             bindaddress = "${if node ? via then "0.0.0.0" else "127.0.0.1"}:${toString port}";
             tls_chain = "${certDir}/fullchain.pem";
             tls_key = "${certDir}/key.pem";
+            ldapbindaddress = "127.0.0.1:3636";
             http_client_address_info.x-forward-for = [
               "127.0.0.1"
             ]

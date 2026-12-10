@@ -1,0 +1,90 @@
+{
+  inputs,
+  infra,
+  lib,
+  config,
+  ...
+}:
+let
+  inherit (lib) concatMapStringsSep splitString;
+
+  basedn = concatMapStringsSep "," (dc: "dc=${dc}") (splitString "." infra.kanidm.domain);
+in
+{
+  imports = [
+    inputs.nixos-mailserver.nixosModules.default
+  ];
+
+  config = {
+    meow.impermanence.directories = [
+      { path = "/var/lib/postgresql"; }
+      { path = "/var/lib/dovecot"; }
+      { path = "/var/lib/postfix"; }
+      { path = "/var/lib/opendkim"; }
+      { path = "/var/spool/mail"; }
+      { path = "/var/cache/knot-resolver"; }
+      { path = "/var/lib/rspamd"; }
+    ];
+
+    mailserver =
+      let
+        p = dir: "${config.meow.impermanence.persist}/${dir}";
+      in
+      {
+        enable = true;
+
+        storage.path = p "mail/vmail";
+        dkim.keyDirectory = p "mail/dkim";
+        indexDir = p "mail/index";
+
+        stateVersion = 4;
+
+        fqdn = "mail.meowcloud.net";
+        x509.useACMEHost = config.mailserver.fqdn;
+        domains = [ "meowcloud.net" ];
+
+        # kanidm ldap on this host, users log in with their kanidm name and an application password
+        ldap =
+          let
+            gated = filter: "(&(class=person)(memberof=mail_users)${filter})";
+          in
+          {
+            enable = true;
+            uris = [ "ldaps://${infra.kanidm.domain}:3636" ];
+            bind = {
+              dn = "dn=token";
+              passwordFile = config.sops.secrets.kanidm_mail_ldap.path;
+            };
+            base = basedn;
+            attributes = {
+              uuid = "uuid";
+              username = "name";
+              mail = "mail";
+            };
+            dovecot.userFilter = gated "(|(mail=%{user})(name=%{user}))";
+            postfix.filter = gated "(mail=%s)";
+          };
+      };
+
+    # kanidm only routes binds of the app dn to application passwords, the linked group gates access
+    services.dovecot2.settings."passdb ldap".bind_userdn =
+      "name=%{user | username},app=mail,${basedn}";
+
+    # ldap only listens locally, the cert is for the public name
+    networking.hosts."127.0.0.1" = [ infra.kanidm.domain ];
+
+    meow.sops.enableSecrets = [ "kanidm_mail_ldap" ];
+    meow.server.certificates = [ config.mailserver.fqdn ];
+
+    services.roundcube = {
+      enable = true;
+      configureNginx = true;
+      hostName = config.mailserver.fqdn;
+      extraConfig = ''
+        $config['smtp_server'] = "tls://${config.mailserver.fqdn}";
+        $config['smtp_user'] = "%u";
+        $config['smtp_pass'] = "%p";
+      '';
+    };
+  };
+}

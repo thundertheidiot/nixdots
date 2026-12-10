@@ -4,11 +4,18 @@ terraform {
       source  = "marcfrederick/porkbun"
       version = "~> 1.3"
     }
+    hcloud = {
+      source  = "hetznercloud/hcloud"
+      version = "~> 1.71"
+    }
   }
 }
 
 # PORKBUN_API_KEY and PORKBUN_SECRET_API_KEY come from infra/porkbun.env
 provider "porkbun" {}
+
+# HCLOUD_TOKEN comes from infra/hetzner.env
+provider "hcloud" {}
 
 # set from infra by the tofu wrapper
 variable "vps_v4" {
@@ -29,6 +36,7 @@ locals {
     idm      = "idm"
     home_idm = "home.idm"
     oauth    = "oauth"
+    mail     = "mail"
   }
   addresses = {
     a    = var.vps_v4
@@ -57,4 +65,46 @@ resource "porkbun_dns_record" "wildcard" {
   subdomain = "*"
   type      = "CNAME"
   content   = local.domain
+}
+
+resource "porkbun_dns_record" "mx" {
+  domain    = local.domain
+  subdomain = ""
+  prio      = 10
+  type      = "MX"
+  content   = "${local.names.mail}.${local.domain}"
+}
+
+resource "porkbun_dns_record" "spf" {
+  domain    = local.domain
+  subdomain = ""
+  type      = "TXT"
+  content   = "v=spf1 mx -all"
+}
+
+resource "porkbun_dns_record" "dkim" {
+  domain    = local.domain
+  subdomain = "mail._domainkey"
+  type      = "TXT"
+  content   = "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyTFxqgrYFTRKqZ0Hdi/6C/eAo/D2iaRvAzskY1ie19jaT66meVIjB13LYGsTaMikRwSVHBcfsM1A5VH8t8/OfRdS/aitLX/wEczy0aDejvtIUGkyBWlGOC9Y46zRWTOYfaZHgGE5MHxXVNwT8yDScI+HP4IH5ctxd1svYwmiWq7i+okVnuwbjhwVHNoUi+Z7xJvmLwdETfr8VE5KJplseh1U9F1SafOuKcruZE0ZAAKWnGgC/adT/6JAu/b17a4NcpAoozJ4iKaj4Eby4b1ArmG/MxSON5XE47duFpZIUXy/NllqW7d/KgimE1uFa4+m8nY2L6l6gAXsaaSXR1VhhQIDAQAB"
+}
+
+resource "porkbun_dns_record" "dmarc" {
+  domain    = local.domain
+  subdomain = "_dmarc"
+  type      = "TXT"
+  content   = "v=DMARC1; p=none"
+}
+
+data "hcloud_servers" "all" {}
+
+locals {
+  vps_id = one([for s in data.hcloud_servers.all.servers : s.id if s.ipv4_address == var.vps_v4])
+}
+
+resource "hcloud_rdns" "vps" {
+  for_each   = local.addresses
+  server_id  = local.vps_id
+  ip_address = each.value
+  dns_ptr    = "mail.${local.domain}"
 }
