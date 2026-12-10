@@ -7,7 +7,7 @@
   ...
 }:
 let
-  inherit (lib) concatMapStringsSep splitString;
+  inherit (lib) concatMapStringsSep splitString mkAfter mkForce;
 
   basedn = concatMapStringsSep "," (dc: "dc=${dc}") (splitString "." infra.kanidm.domain);
 in
@@ -81,6 +81,21 @@ in
       "dovecot.service"
     ];
     meow.server.certificates = [ config.mailserver.fqdn ];
+
+    # dovecot accepts both name and mail as the login, so both have to own the sender address
+    systemd.services.postfix-setup.preStart = mkAfter ''
+      sed -i 's/^result_attribute = name$/result_attribute = name, mail/' /run/postfix/ldap-sender-login-map.cf
+    '';
+
+    services.postfix.settings.main = {
+      relayhost = [ "[mail.smtp2go.com]:587" ];
+      smtp_sasl_auth_enable = true;
+      smtp_sasl_password_maps = "texthash:${config.sops.secrets.smtp2go.path}";
+      smtp_sasl_security_options = "noanonymous";
+      smtp_sasl_tls_security_options = "noanonymous";
+      # everything goes through the relay, dane from tlspol is pointless and would allow plaintext auth
+      smtp_tls_security_level = mkForce "encrypt";
+    };
 
     meow.server.reverseProxy.${config.mailserver.fqdn} = "http://127.0.0.1:1323";
 

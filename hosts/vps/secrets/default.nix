@@ -23,6 +23,13 @@
       #   format = "binary";
       # };
 
+      smtp2go = {
+        sopsFile = ./smtp2go;
+        format = "binary";
+        owner = "postfix";
+        restartUnits = [ "postfix.service" ];
+      };
+
       glance_env = {
         sopsFile = ./glance.env;
         format = "dotenv";

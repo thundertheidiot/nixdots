@@ -79,7 +79,7 @@ resource "porkbun_dns_record" "spf" {
   domain    = local.domain
   subdomain = ""
   type      = "TXT"
-  content   = "v=spf1 mx -all"
+  content   = "v=spf1 mx include:spf.smtp2go.com -all"
 }
 
 resource "porkbun_dns_record" "dkim" {
@@ -94,6 +94,27 @@ resource "porkbun_dns_record" "dmarc" {
   subdomain = "_dmarc"
   type      = "TXT"
   content   = "v=DMARC1; p=none"
+}
+
+resource "porkbun_dns_record" "smtp2go_return" {
+  domain    = local.domain
+  subdomain = "em1332041"
+  type      = "CNAME"
+  content   = "return.smtp2go.net"
+}
+
+resource "porkbun_dns_record" "smtp2go_dkim" {
+  domain    = local.domain
+  subdomain = "s1332041._domainkey"
+  type      = "CNAME"
+  content   = "dkim.smtp2go.net"
+}
+
+resource "porkbun_dns_record" "smtp2go_track" {
+  domain    = local.domain
+  subdomain = "smtp2gouselesstrack"
+  type      = "CNAME"
+  content   = "track.smtp2go.net"
 }
 
 data "hcloud_servers" "all" {}
