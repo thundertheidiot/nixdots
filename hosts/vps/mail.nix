@@ -74,6 +74,12 @@ in
     networking.hosts."127.0.0.1" = [ infra.kanidm.domain ];
 
     meow.sops.enableSecrets = [ "kanidm_mail_ldap" ];
+    # postfix-setup bakes the password into /run/postfix, it won't rerun on its own
+    sops.secrets.kanidm_mail_ldap.restartUnits = [
+      "postfix-setup.service"
+      "postfix.service"
+      "dovecot.service"
+    ];
     meow.server.certificates = [ config.mailserver.fqdn ];
 
     meow.server.reverseProxy.${config.mailserver.fqdn} = "http://127.0.0.1:1323";
