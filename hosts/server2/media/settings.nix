@@ -59,7 +59,7 @@
             name = "1337x";
             schemaName = "1337x";
             tags = [
-              "cloudflare"
+              "flaresolverr"
             ];
             appProfileId = 1;
             definitionFile = "1337x";
@@ -72,7 +72,7 @@
             disablesort = false;
             sort = 2;
             type = 1;
-            enable = false;
+            enable = true;
             priority = 25;
           }
           {
