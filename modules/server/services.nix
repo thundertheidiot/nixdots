@@ -123,6 +123,10 @@ in
             {
               options = {
                 port = mkOption { type = port; };
+                path = mkOption {
+                  type = str;
+                  default = "/metrics";
+                };
                 job = mkOption {
                   type = str;
                   default = name;

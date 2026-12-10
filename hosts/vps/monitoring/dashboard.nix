@@ -688,6 +688,81 @@ let
       (size 6 4 (stat "Forgejo users" "short" [ (query "A" "gitea_users" "Users") ]))
     ])
 
+    (row "Matrix" true (
+      let
+        m = ''job="continuwuity"'';
+      in
+      [
+        (size 6 4 (
+          stat "Users" "short" [
+            (query "A" ''continuwuity_users{${m},origin="local"}'' "Local")
+            (query "B" ''continuwuity_users{${m},origin="remote"}'' "Remote")
+          ]
+        ))
+        (size 6 4 (
+          stat "Storage" "bytes" [
+            (query "A" "continuwuity_database_size_bytes{${m}}" "Database")
+            (query "B" "continuwuity_media_size_bytes" "Media")
+          ]
+        ))
+        (size 6 4 (
+          alert "orange" "Federation backoff" [
+            (query "A" ''continuwuity_federation_destinations{${m},state="backoff"}'' "Servers")
+          ]
+        ))
+        (size 6 4 (stat "Uptime" "s" [ (query "A" "process_uptime_seconds{${m}}" "Uptime") ]))
+        (size 12 7 (
+          panel "Requests / sec by status" "ops" [
+            (query "A"
+              "sum by (http_response_status_code) (rate(http_server_request_duration_seconds_count{${m}}[$__rate_interval]))"
+              "HTTP {{http_response_status_code}}"
+            )
+          ]
+        ))
+        (size 12 7 (
+          panel "Request duration" "s" [
+            (query "A"
+              "histogram_quantile(0.5, sum by (le) (rate(http_server_request_duration_seconds_bucket{${m}}[$__rate_interval])))"
+              "p50"
+            )
+            (query "B"
+              "histogram_quantile(0.95, sum by (le) (rate(http_server_request_duration_seconds_bucket{${m}}[$__rate_interval])))"
+              "p95"
+            )
+          ]
+        ))
+        (size 12 7 (
+          panel "Incoming federation PDUs / sec" "ops" [
+            (query "A"
+              "sum by (outcome) (rate(continuwuity_federation_incoming_pdus_total{${m}}[$__rate_interval]))"
+              "{{outcome}}"
+            )
+          ]
+        ))
+        (size 12 7 (
+          panel "Outgoing federation events / sec" "ops" [
+            (query "A" "sum by (outcome) (rate(continuwuity_sender_events_total{${m}}[$__rate_interval]))"
+              "{{outcome}}"
+            )
+          ]
+        ))
+        (size 12 7 (
+          panel "Memory" "bytes" [
+            (query "A" "process_memory_usage_bytes{${m}}" "Process")
+            (query "B" "continuwuity_database_memory_bytes{${m}}" "RocksDB {{name}}")
+          ]
+        ))
+        (size 12 7 (panel "Media size" "bytes" [ (query "A" "continuwuity_media_size_bytes" "Media") ]))
+        (size 12 7 (panel "Media files" "short" [ (query "A" "continuwuity_media_files{${m}}" "Files") ]))
+        (size 12 7 (
+          panel "Sender queue" "short" [
+            (query "A" "continuwuity_sender_queue_depth{${m}}" "Queued messages")
+            (query "B" "continuwuity_sender_requests{${m}}" "Requests {{state}}")
+          ]
+        ))
+      ]
+    ))
+
     (row "Infrastructure" true [
       (size 12 7 (
         panel "Nginx requests / sec" "ops" [

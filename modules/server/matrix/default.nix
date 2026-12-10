@@ -339,6 +339,44 @@ in
         serviceConfig.ExecStart = mkForce "${getExe pkgs.livekit} --config=\${RUNTIME_DIRECTORY}/livekit.json --key-file \${CREDENTIALS_DIRECTORY}/livekit-secrets";
       };
     })
+    # metrics, scraped on loopback
+    {
+      services.matrix-continuwuity.settings.global.allow_prometheus_metrics = true;
+
+      meow.server.monitoring.exporters.continuwuity = {
+        port = head config.services.matrix-continuwuity.settings.global.port;
+        path = "/_continuwuity/metrics";
+      };
+
+      services.nginx.virtualHosts."${cfg.domain}".locations."= /_continuwuity/metrics".return = "404";
+    }
+    # continuwuity has no media size metric, du it into the node exporter textfile collector
+    (
+      let
+        dir = "/run/node-exporter-textfile";
+      in
+      {
+        services.prometheus.exporters.node.extraFlags = [ "--collector.textfile.directory=${dir}" ];
+        systemd.tmpfiles.rules = [ "d ${dir} 0755 root root -" ];
+
+        systemd.services.continuwuity-media-size = {
+          serviceConfig.Type = "oneshot";
+          script = ''
+            size=$(${getExe' pkgs.coreutils "du"} -sb /var/lib/private/continuwuity/media | ${getExe' pkgs.coreutils "cut"} -f1)
+            echo "continuwuity_media_size_bytes $size" > ${dir}/continuwuity.prom.tmp
+            mv ${dir}/continuwuity.prom.tmp ${dir}/continuwuity.prom
+          '';
+        };
+
+        systemd.timers.continuwuity-media-size = {
+          wantedBy = [ "timers.target" ];
+          timerConfig = {
+            OnBootSec = "2min";
+            OnUnitActiveSec = "15min";
+          };
+        };
+      }
+    )
     # web interface
     {
       services.nginx.virtualHosts."matrix.${cfg.domain}" = {

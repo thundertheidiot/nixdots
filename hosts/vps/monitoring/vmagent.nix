@@ -5,7 +5,7 @@
   ...
 }:
 let
-  inherit (lib) groupBy mapAttrsToList;
+  inherit (lib) groupBy head mapAttrsToList;
   inherit (config.meow.server) cluster;
   hostName = config.networking.hostName;
 
@@ -36,6 +36,7 @@ in
         scrape_configs =
           mapAttrsToList (job: exporters: {
             job_name = job;
+            metrics_path = (head exporters).path;
             static_configs = map (exporter: {
               targets = [ (at exporter.host exporter.port) ];
               labels = {
