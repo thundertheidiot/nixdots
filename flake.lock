@@ -803,29 +803,6 @@
         "type": "github"
       }
     },
-    "kissasome": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "rust-overlay": [
-          "rust-overlay"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795109914,
-        "narHash": "sha256-z1x6Ji19kZRZZsdNrcn9/ed7fZkBM0O09iLudwKSHCI=",
-        "owner": "thundertheidiot",
-        "repo": "kissasome",
-        "rev": "ae4f4b383b5a4ad031719fe05b382ba57600c3bb",
-        "type": "github"
-      },
-      "original": {
-        "owner": "thundertheidiot",
-        "repo": "kissasome",
-        "type": "github"
-      }
-    },
     "leptos-kotiboksi": {
       "inputs": {
         "crane": "crane",
@@ -1528,7 +1505,6 @@
         "emacs": "emacs",
         "flake-parts": "flake-parts_5",
         "home-manager": "home-manager_3",
-        "kissasome": "kissasome",
         "leptos-kotiboksi": "leptos-kotiboksi",
         "meowbot": "meowbot",
         "naersk": "naersk",

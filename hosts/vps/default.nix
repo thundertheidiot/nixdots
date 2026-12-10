@@ -17,7 +17,6 @@ in
     ./gatus.nix
     ./glance.nix
     ./jellyfin.nix
-    ./kissasome.nix
     ./monitoring
     ./nya.nix
     ./secrets

@@ -87,11 +87,6 @@
       url = "github:thundertheidiot/leptos-kotiboksi";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    kissasome = {
-      url = "github:thundertheidiot/kissasome";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.rust-overlay.follows = "rust-overlay";
-    };
 
     meowbot = {
       url = "github:thundertheidiot/meowbot";
