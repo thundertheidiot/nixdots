@@ -107,6 +107,8 @@ in
           ${kanidm} system application create mail Mail mail_users -D idm_admin || true
           ${kanidm} service-account create mail-ldap "Mail LDAP" idm_admins -D idm_admin || true
           ${kanidm} group add-members idm_people_pii_read mail-ldap -D idm_admin
+          # app passwords are created by uuid, this puts it in the journal
+          ${kanidm} system application get mail -D idm_admin
         '';
       };
   };

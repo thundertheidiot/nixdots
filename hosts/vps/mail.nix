@@ -76,15 +76,31 @@ in
     meow.sops.enableSecrets = [ "kanidm_mail_ldap" ];
     meow.server.certificates = [ config.mailserver.fqdn ];
 
-    services.roundcube = {
+    meow.server.reverseProxy.${config.mailserver.fqdn} = "http://127.0.0.1:1323";
+
+    services.alps = {
       enable = true;
-      configureNginx = true;
-      hostName = config.mailserver.fqdn;
-      extraConfig = ''
-        $config['smtp_server'] = "tls://${config.mailserver.fqdn}";
-        $config['smtp_user'] = "%u";
-        $config['smtp_pass'] = "%p";
-      '';
+      settings = {
+        server = {
+          addr = "127.0.0.1:1323";
+          debug = false;
+          trusted_proxies = [ "127.0.0.1/32" ];
+        };
+        logging.format = "json";
+        provider = {
+          type = "imap";
+          imap.server = "imaps://${config.mailserver.fqdn}:993";
+        };
+        smtp.server = "smtps://${config.mailserver.fqdn}:465";
+        plugin = {
+          base.enabled = true;
+          caldav.enabled = false;
+          carddav.enabled = false;
+          managesieve.enabled = false;
+          gpg.enabled = false;
+          password.enabled = false;
+        };
+      };
     };
   };
 }
