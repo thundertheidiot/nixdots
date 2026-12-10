@@ -195,11 +195,11 @@
         "org-defblock": "org-defblock"
       },
       "locked": {
-        "lastModified": 1796767993,
-        "narHash": "sha256-OA7siHNVgXfls7GNFkGZ5wgqAL8L7k2Ntf6bRMdFjbw=",
+        "lastModified": 1796899069,
+        "narHash": "sha256-t62gR59tii+205QZmiylXdxPTBUSJuUz1MN+9VfgbYc=",
         "owner": "thundertheidiot",
         "repo": "emacs",
-        "rev": "c5364a58418d8b5fc62870ec1a903b8a90a82ffc",
+        "rev": "d2ef0c2b938cddf0db4f3aaa30c358a875e0976e",
         "type": "github"
       },
       "original": {
