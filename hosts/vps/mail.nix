@@ -3,6 +3,7 @@
   infra,
   lib,
   config,
+  pkgs,
   ...
 }:
 let
@@ -67,8 +68,7 @@ in
       };
 
     # kanidm only routes binds of the app dn to application passwords, the linked group gates access
-    services.dovecot2.settings."passdb ldap".bind_userdn =
-      "name=%{user | username},app=mail,${basedn}";
+    services.dovecot2.settings."passdb ldap".bind_userdn = "name=%{user | username},app=mail,${basedn}";
 
     # ldap only listens locally, the cert is for the public name
     networking.hosts."127.0.0.1" = [ infra.kanidm.domain ];
@@ -80,6 +80,14 @@ in
 
     services.alps = {
       enable = true;
+      # this is some stupid alps design, it doesn't look at the proxy headers
+      package = pkgs.alps.overrideAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace context.go \
+            --replace-fail 'return c.Request.TLS != nil' \
+              'return c.Request.TLS != nil || c.Request.Header.Get("X-Forwarded-Proto") == "https"'
+        '';
+      });
       settings = {
         server = {
           addr = "127.0.0.1:1323";
