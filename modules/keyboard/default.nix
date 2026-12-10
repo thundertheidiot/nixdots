@@ -68,26 +68,34 @@ in
             raise (layer-while-held raise))
 
           (defalias
-            ;;cwc (caps-word-custom-toggle
-            ;;      2000
-            ;;      (1 2 3 4 5 6 7 8 9 0 - = q w e r t y u i o p [ ] \ a s d f g h j k l ' z x c v b n m , . / )
-            ;;      (bspc))
+            ;; caps word, both shifts toggle it like the sofle
+            cw (caps-word-custom-toggle
+                 5000
+                 (a b c d e f g h i j k l m n o p q r s t u v w x y z - ; ')
+                 (1 2 3 4 5 6 7 8 9 0 bspc del lsft rsft))
+            lsc (switch ((or (input real rsft) (input real k))) @cw break () lsft break)
+            rsc (switch ((or (input real lsft) (input real d))) @cw break () rsft break)
             esc (tap-hold-release 150 150 esc lmet)
             spc (tap-hold-release 150 150 spc (layer-while-held numpad))
 
             z (tap-hold-release 150 150 z (layer-while-held symbol))
             / (tap-hold-release 150 150 / (layer-while-held symbol))
 
+            ;; ctrl+alt+a/o/w -> ä/ö/å via altgr on colemak
+            aa (switch ((and (or lctl rctl) (or lalt ralt))) (unmod (lctl rctl lalt) ralt w) break () w break)
+            ae (switch ((and (or lctl rctl) (or lalt ralt))) (unmod (lctl rctl lalt) ralt q) break () a break)
+            oe (switch ((and (or lctl rctl) (or lalt ralt))) (unmod (lctl rctl lalt) ralt p) break () ; break)
+
             ;; home row mods
-            a (tap-hold-release 150 150 a lmet)
+            a (tap-hold-release 150 150 @ae lmet)
             s (tap-hold-release 150 150 s lalt)
-            d (tap-hold-release 150 150 d lsft)
+            d (tap-hold-release 150 150 d @lsc)
             f (tap-hold-release 150 150 f lctl)
 
             j (tap-hold-release 150 150 j lctl)
-            k (tap-hold-release 150 150 k rsft)
+            k (tap-hold-release 150 150 k @rsc)
             l (tap-hold-release 150 150 l lalt)
-            ; (tap-hold-release 150 150 ; rmet))
+            ; (tap-hold-release 150 150 @oe rmet))
 
           (defalias
             < S-,
@@ -115,9 +123,9 @@ in
           (deflayer base
             esc
             grv  1    2    3    4    5    6    7    8    9    0    -     =    bspc
-            tab  q    w    e    r    t    y    u    i    o    p    [     ]    ret
+            tab  q    @aa  e    r    t    y    u    i    o    p    [     ]    ret
             @esc @a   @s   @d   @f   g    h    @j   @k   @l   @;   '     \
-            lsft 102d @z    x    c   v    b    n    m    ,    .    @/     rsft
+            @lsc 102d @z    x    c   v    b    n    m    ,    .    @/     @rsc
             lctl lmet lalt           @spc           @raise @base up
                                                               left down rght
           )
