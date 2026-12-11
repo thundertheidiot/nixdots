@@ -4,11 +4,11 @@
 }:
 buildFHSEnv (
   let
-    version = "0.22.7.1";
+    version = "0.23.1.1";
 
     helium = fetchzip {
       url = "https://github.com/imputnet/helium-linux/releases/download/${version}/helium-${version}-x86_64_linux.tar.xz";
-      hash = "sha256-7gATZSSNhfSJJMohpmB9t61g/T2hxeZBAkxzFwQg4v8=";
+      hash = "sha256-su2QQE53r+c9Ba9lj4UC+o15gN281MnRdmVk9orKTjI=";
     };
   in
   {
