@@ -121,6 +121,18 @@ in
             name = "GameThread";
             nice = -20;
           }
+          {
+            name = "pengvin";
+            type = "Game";
+          }
+          {
+            name = "larp";
+            type = "Game";
+          }
+          {
+            name = "victory";
+            type = "Game";
+          }
         ];
       };
     })

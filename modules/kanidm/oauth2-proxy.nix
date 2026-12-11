@@ -79,6 +79,13 @@ in
         forceSSL = true;
         useACMEHost = node.hostname;
       };
+
+      # session cookies with all the groups overflow the default header buffer
+      services.nginx.appendHttpConfig = ''
+        proxy_buffer_size 32k;
+        proxy_buffers 8 32k;
+        proxy_busy_buffers_size 64k;
+      '';
     }
     {
       services.kanidm.provision.systems.oauth2 = mapAttrs' (
