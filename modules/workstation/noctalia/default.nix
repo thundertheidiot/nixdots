@@ -131,7 +131,7 @@ in
 
   config = mkIf (work && cfg) (mkMerge [
     {
-      meow.noctalia.widgets.claude-usage = import ./claude-usage { inherit lib pkgs; };
+      meow.noctalia.widgets.claude-usage = import ./claude-usage;
       meow.noctalia.widgets.qbittorrent = import ./qbittorrent {
         inherit lib pkgs;
         url = "https://${config.meow.dns.names.qbittorrent}";
