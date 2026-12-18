@@ -1,6 +1,12 @@
-{ config, infra, ... }:
+{
+  config,
+  lib,
+  infra,
+  ...
+}:
 let
   inherit (config.meow.server.cluster.services) jellyfin;
+  inherit (lib) genAttrs;
 in
 {
   config = {
@@ -15,5 +21,11 @@ in
         ];
       }
     ];
+
+    security.acme.certs = genAttrs jellyfin.expose (_: {
+      keyType = "rsa2048";
+      extraLegoRunFlags = [ ];
+      extraLegoRenewFlags = [ ];
+    });
   };
 }

@@ -98,6 +98,7 @@ local function normalize(items, now)
                 seen = 0,
                 limitSeen = 0,
                 errorAt = 0,
+                fresh = false,
                 severity = nil,
                 cap = nil,
             }
@@ -165,6 +166,7 @@ local function normalize(items, now)
             resetsAt = resets and noctalia.formatTime("%a %H:%M", resets) or nil,
         })
         if state == "fresh" then
+            g.fresh = true
             g.severity = worst(g.severity, severity)
             g.cap = math.max(g.cap or 0, used)
         end
@@ -176,8 +178,10 @@ local function normalize(items, now)
         if g.errorAt < g.limitSeen then
             g.error = nil
         end
-        -- failed polls back off to an hour, so a bare error older than two is an account albedo dropped
-        local retired = g.error and #g.limits == 0 and 2 * 60 * 60 or retiredSec
+        -- failed polls back off to an hour, so an error older than two with no live limit is an
+        -- account albedo dropped: it keeps its last readings, which only go stale
+        local dropped = g.error ~= nil and not g.fresh
+        local retired = dropped and 2 * 60 * 60 or retiredSec
         if now - g.seen <= retired then
             table.sort(g.limits, function(a, b)
                 if a.window ~= b.window then

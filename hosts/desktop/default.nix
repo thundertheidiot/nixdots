@@ -281,6 +281,9 @@
 
   hardware.ckb-next.enable = true;
 
+  # Bluetooth Xbox-mode driver; hid-microsoft can't drive the GuliKit KK2 Pro's rumble
+  hardware.xpadneo.enable = true;
+
   meow.impermanence.enable = true;
   meow.impermanence.persist = "/persist";
 

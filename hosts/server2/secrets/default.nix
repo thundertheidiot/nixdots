@@ -11,9 +11,9 @@
         format = "dotenv";
       };
 
-      bookorbit_env = {
-        sopsFile = ./bookorbit.env;
-        format = "dotenv";
+      kavita_token_key = {
+        sopsFile = ./kavita_token_key;
+        format = "binary";
       };
 
       soulbeet_env = {

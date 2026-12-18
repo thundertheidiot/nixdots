@@ -19,15 +19,15 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "soulbeet";
-  version = "1.0.0-alpha-9";
+  version = "1.0.0-beta-0";
 
   src = fetchFromGitHub {
     owner = "terry90";
     repo = "soulbeet";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sfmZ4FqCkZAH8N6JsZ8ZW7afgNYObVwd3VxYobOlzSk=";
+    hash = "sha256-m+ZVmBg2p1GUcMhjgm1RwXHhW2iTcAO+rpJFkh5say0=";
   };
-  cargoHash = "sha256-hugoFG0v02C2t+V7uqH7YA+hKGQx48rw09Uf+z08WUk=";
+  cargoHash = "sha256-o6BTVNWMUVpTJlC5/ArlLStJteJ286YSkBmnKyp9znw=";
 
   nativeBuildInputs = [
     pkg-config
@@ -43,11 +43,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     sqlite
   ];
-  # desktop crate needs gtk
+  # desktop crate needs gtk, web tests need dioxus ssr feature
   cargoTestFlags = [
     "--workspace"
     "--exclude"
     "desktop"
+    "--exclude"
+    "web"
   ];
   # helper env is cleared, no sleep on path in the sandbox
   checkFlags = [

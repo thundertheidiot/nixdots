@@ -6,7 +6,6 @@
 }:
 {
   imports = [
-    ./bookorbit.nix
     ./disko.nix
     ./dns.nix
     ./media
@@ -15,6 +14,7 @@
     ./homepage.nix
     ./jellyfin.nix
     ./kanidm.nix
+    ./kavita.nix
     ./meowbot.nix
     ./metube.nix
     ./monitoring

@@ -139,7 +139,7 @@ in
                           (link "jellyfin" "Jellyfin" "di:jellyfin")
                           (link "navidrome" "Navidrome" "di:navidrome")
                           (link "freshrss" "FreshRSS" "di:freshrss")
-                          (link "bookorbit" "BookOrbit" "mdi:book-open-page-variant")
+                          (link "kavita" "Kavita" "di:kavita")
                         ]}
                         ${group "Downloads" [
                           (link "radarr" "Radarr" "di:radarr")

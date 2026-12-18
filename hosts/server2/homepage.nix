@@ -101,9 +101,9 @@ in
               };
             }
             {
-              "BookOrbit" = {
-                icon = "mdi-book-open-page-variant";
-                href = "https://${names.bookorbit}";
+              "Kavita" = {
+                icon = "kavita.svg";
+                href = "https://${names.kavita}";
               };
             }
           ];
