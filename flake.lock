@@ -195,11 +195,11 @@
         "org-defblock": "org-defblock"
       },
       "locked": {
-        "lastModified": 1796920669,
-        "narHash": "sha256-FeqQ92E0nL3ACi+vkMvV1gUMt7MlNxG8EuzS0ogl70E=",
+        "lastModified": 1797515868,
+        "narHash": "sha256-LsL+4EvjDZT4l+219d3sCgA1TdqVyNmhZkIDTXgFzwk=",
         "owner": "thundertheidiot",
         "repo": "emacs",
-        "rev": "60275b82ed3cfde24d70ff02a81222b6065c1f34",
+        "rev": "9ef84246331718f8c54d35c769dc0a676ea80239",
         "type": "github"
       },
       "original": {
@@ -230,16 +230,16 @@
     "emacs-pwayl": {
       "flake": false,
       "locked": {
-        "lastModified": 1793009968,
-        "narHash": "sha256-QQbD5gK64+H6LOnHAar0d8lrjqpwUWa9jEkwyqQ4iwI=",
-        "ref": "wayland-31",
-        "rev": "d5dcd3a167f30e7eea0e29c7aef735e729a3fa5c",
-        "revCount": 182822,
+        "lastModified": 1797267452,
+        "narHash": "sha256-b3wG8ExV1PceIhPSo85plbm+kWSqKSK8+NO0rCn7Z2A=",
+        "ref": "wayland-32",
+        "rev": "32f4c6e2488569e628453b4e63e34f1a286285b1",
+        "revCount": 184382,
         "type": "git",
         "url": "https://codeberg.org/ezemtsov/emacs.git"
       },
       "original": {
-        "ref": "wayland-31",
+        "ref": "wayland-32",
         "type": "git",
         "url": "https://codeberg.org/ezemtsov/emacs.git"
       }
