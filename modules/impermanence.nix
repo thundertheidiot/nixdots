@@ -9,6 +9,7 @@ let
   persistedShadow = "${cfg.persist}/rootfs/etc/shadow";
 
   inherit (lib)
+    allUnique
     mkIf
     mkMerge
     isString
@@ -118,6 +119,13 @@ in
 
   config = mkMerge [
     (mkIf cfg.enable {
+      assertions = [
+        {
+          assertion = allUnique (map (dir: dir.path) cfg.directories);
+          message = "meow.impermanence.directories must have unique paths";
+        }
+      ];
+
       meow.impermanence.directories = [
         {
           path = "/var/log";

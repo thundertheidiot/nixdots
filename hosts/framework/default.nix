@@ -130,10 +130,6 @@
     displaylink = true;
 
     impermanence.enable = true;
-    impermanence.directories = [
-      "/var/lib/fwupd"
-      "/var/cache/fwupd"
-    ];
 
     user = "thunder";
 

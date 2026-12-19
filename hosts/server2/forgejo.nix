@@ -35,12 +35,6 @@ in
         user = "forgejo";
         group = "forgejo";
       }
-      {
-        path = "/var/lib/postgresql";
-        user = "postgres";
-        group = "postgres";
-        permissions = "0700";
-      }
     ];
 
     services.postgresql = {

@@ -33,5 +33,14 @@ in
 
   config = {
     nix.registry = mkIf (!config.meow.workstation.enable) (mkForce { });
+
+    meow.impermanence.directories = mkIf config.services.postgresql.enable [
+      {
+        path = "/var/lib/postgresql";
+        user = "postgres";
+        group = "postgres";
+        permissions = "0700";
+      }
+    ];
   };
 }

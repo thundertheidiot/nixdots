@@ -12,6 +12,7 @@ let
     attrValues
     concatMapStringsSep
     concatStrings
+    concatStringsSep
     elem
     filter
     filterAttrs
@@ -216,6 +217,7 @@ in
 
     (mkIf (cfg.dns.enable && !isHub) (
       let
+        domains = concatStringsSep "/" infra.dns.splitDomains;
         resolver = peers.${infra.dns.resolvers.wg};
         lanResolver = infra.hosts.${infra.dns.resolvers.lan}.lan;
         ip = getExe' pkgs.iproute2 "ip";
@@ -263,7 +265,7 @@ in
             if [ -n "$(${ip} -4 route show match ${lanResolver}/32 scope link)" ]; then
               resolver=${lanResolver}
             fi
-            printf 'server=/%s/%s\n' ${infra.dns.internal} "$resolver" > /run/wg-dns/servers.new
+            printf 'server=/${domains}/%s\n' "$resolver" > /run/wg-dns/servers.new
             if cmp -s /run/wg-dns/servers.new /run/wg-dns/servers; then
               rm /run/wg-dns/servers.new
               exit 0

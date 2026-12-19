@@ -60,6 +60,11 @@ let
     dns = {
       # private zone for internal addresses
       internal = "nya.meowcloud.net";
+      # always use the local resolver for these names, even with public dns available
+      splitDomains = [
+        infra.dns.internal
+        infra.kanidm.nodes.server2.hostname
+      ];
       # devices get <host>.<devices>.<internal>
       devices = "host";
       # network -> host running its dns resolver

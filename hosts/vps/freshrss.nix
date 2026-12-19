@@ -27,12 +27,6 @@ in
         group = config.users.users.${config.services.freshrss.user}.group;
         permissions = "0750";
       }
-      {
-        path = "/var/lib/postgresql";
-        user = "postgres";
-        group = "postgres";
-        permissions = "0700";
-      }
     ];
 
     services.postgresql = {

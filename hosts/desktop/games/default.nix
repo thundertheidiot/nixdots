@@ -25,7 +25,6 @@ in
   imports = [
     ./silent-hill-2/sh2vr.nix
     ./silent-hill-2/sh2vr-afw.nix
-    ./botw-bettervr.nix
   ];
 
   config.environment.systemPackages = [

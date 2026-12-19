@@ -7,7 +7,12 @@
   ...
 }:
 let
-  inherit (lib) concatMapStringsSep splitString mkAfter mkForce;
+  inherit (lib)
+    concatMapStringsSep
+    splitString
+    mkAfter
+    mkForce
+    ;
 
   basedn = concatMapStringsSep "," (dc: "dc=${dc}") (splitString "." infra.kanidm.domain);
 in
@@ -18,7 +23,6 @@ in
 
   config = {
     meow.impermanence.directories = [
-      { path = "/var/lib/postgresql"; }
       { path = "/var/lib/dovecot"; }
       { path = "/var/lib/postfix"; }
       { path = "/var/lib/opendkim"; }
