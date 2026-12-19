@@ -85,6 +85,8 @@ in
               allow_federation = true;
               trusted_servers = [ "matrix.org" ];
 
+              max_request_size = 62914560;
+
               well_known = {
                 client = "https://${cfg.domain}";
                 server = "${cfg.domain}:443";

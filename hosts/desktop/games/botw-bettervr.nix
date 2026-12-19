@@ -8,7 +8,7 @@ in
       name = "bettervr";
       runtimeInputs = [ pkgs.xmlstarlet ];
       text = ''
-        wiiu="$HOME/Games/wiiu"
+        wiiu="$HOME/Games/roms/wiiu"
         settings="''${XDG_CONFIG_HOME:-$HOME/.config}/Cemu/settings_bettervr.xml"
 
         # an existing settings file also skips the first start wizard
