@@ -8,11 +8,14 @@
 let
   inherit (lib)
     concatMapStringsSep
+    getExe'
     head
+    mkForce
     splitString
     toSentenceCase
     ;
   inherit (config.meow.impermanence) persist;
+  musicFolder = "/mnt/storage/media/music";
   inherit (config.meow.server.services.navidrome) port expose;
 in
 {
@@ -53,10 +56,12 @@ in
     users.users.${config.services.navidrome.user}.extraGroups = [ "media" ];
     systemd.services.navidrome.serviceConfig.BindReadOnlyPaths = [ "/mnt/storage/media" ];
     systemd.services.navidrome.environment.TMPDIR = "${persist}/navidrome/tmp";
-    systemd.tmpfiles.rules = [
-      "d /mnt/storage/media/my_music 2775 root media -"
-      "d ${persist}/navidrome/tmp 0700 navidrome navidrome -"
-    ];
+    # global tmpfiles can run before the optional pool mounts
+    systemd.tmpfiles.settings.navidromeDirs.${musicFolder} = mkForce { };
+    systemd.tmpfiles.rules = [ "d ${persist}/navidrome/tmp 0700 navidrome navidrome -" ];
+    systemd.services.nixflix-setup-dirs.postStart = ''
+      ${getExe' pkgs.coreutils "install"} -d -m 2775 -g media /mnt/storage/media/my_music
+    '';
 
     services.navidrome =
       let
@@ -76,7 +81,7 @@ in
         settings = {
           Address = "0.0.0.0";
           Port = port;
-          MusicFolder = "/mnt/storage/media/music";
+          MusicFolder = musicFolder;
           DataFolder = "${persist}/navidrome";
           BaseUrl = "https://${head expose}";
           DefaultTheme = themeName;

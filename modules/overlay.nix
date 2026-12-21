@@ -60,14 +60,13 @@
           buildInputs = (old.buildInputs or [ ]) ++ [ final.zstd ];
         });
 
-        gajim = prev.gajim.overrideAttrs (old: {
-          nativeBuildInputs = old.nativeBuildInputs ++ [ final.makeWrapper ];
-
-          # fix gnome-keyring on kde
-          postInstall = old.postInstall + ''
-            wrapProgram $out/bin/gajim --set XDG_CURRENT_DESKTOP GNOME
-          '';
-        });
+        # fix gnome-keyring on kde
+        gajim = final.symlinkJoin {
+          inherit (prev.gajim) name meta;
+          paths = [ prev.gajim ];
+          nativeBuildInputs = [ final.makeWrapper ];
+          postBuild = "wrapProgram $out/bin/gajim --set XDG_CURRENT_DESKTOP GNOME";
+        };
 
         mumble = prev.mumble.overrideAttrs (old: {
           postFixup =

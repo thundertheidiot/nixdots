@@ -35,6 +35,10 @@ let
     "bazarr"
     "flaresolverr"
   ];
+  storage = {
+    bindsTo = [ "mnt-storage.mount" ];
+    after = [ "mnt-storage.mount" ];
+  };
   namespaceAddress = config.vpnNamespaces.airvpn.namespaceAddress;
   inherit (config.meow.dns) names;
   # web uis proxied into the vpn namespace
@@ -66,6 +70,7 @@ in
       lib.types.submodule (
         { name, ... }: {
           config = mkIf (lib.any (arr: lib.hasPrefix "${arr}-" name) arrNames) {
+            inherit (storage) bindsTo after;
             vpnConfinement = {
               enable = true;
               vpnNamespace = "airvpn";
@@ -86,6 +91,18 @@ in
   };
 
   config = mkMerge [
+    {
+      systemd.services = genAttrs (
+        appNames
+        ++ [
+          "nixflix-setup-dirs"
+          "jellyfin"
+          "navidrome"
+          "metube"
+          "soulbeet"
+        ]
+      ) (_: storage);
+    }
     {
       # ui vhosts are set up below, into the vpn namespace
       meow.server.services = {
