@@ -29,12 +29,12 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "metube";
-  version = "2026.12.14";
+  version = "2026.12.17";
   src = fetchFromGitHub {
     owner = "alexta69";
     repo = "metube";
     tag = finalAttrs.version;
-    hash = "sha256-WMC9D1GgJK8meSjuRtoN3e6uO2u74nHK0oTdBnuKP2E=";
+    hash = "sha256-7KXfoBkjITkedAP+7fqxVhQ6abC+/NcRfQl3l+StsvI=";
   };
   passthru.autoUpdate.script = writeShellApplication {
     name = "update-metube";
