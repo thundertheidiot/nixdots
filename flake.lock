@@ -55,11 +55,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1797870214,
-        "narHash": "sha256-6kTJbPAdfh9QE//3EvbEd2Kx0gnriawOW7+nK6WgXGE=",
+        "lastModified": 1797934588,
+        "narHash": "sha256-POAlnwWBUb1UtIPFR4EJ7O8MtmDk1/65PtExvUQvQn0=",
         "ref": "refs/heads/main",
-        "rev": "c843352917797e40c61726663fcca218b39ee356",
-        "revCount": 4943,
+        "rev": "1d1d599669241e411fe18bb7c3b1cfd37ac92a6e",
+        "revCount": 4969,
         "type": "git",
         "url": "https://tangled.org/okami.mom/albedo"
       },
@@ -111,11 +111,11 @@
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1797861163,
-        "narHash": "sha256-pXhpKrOJZMIfusca6dYUJfKmj8vt+k0Bh1R7TXjIapU=",
+        "lastModified": 1797920043,
+        "narHash": "sha256-xKbQFzJpUGtlVhS/la/jChXPnnI6QB93mEfYzIt+Q+A=",
         "owner": "nlewo",
         "repo": "comin",
-        "rev": "7da38ddf09f2407dc9f36f61c7b5acf31b26da1a",
+        "rev": "1e11d43fec235134ad901cac8fcf37b2af93d5e6",
         "type": "github"
       },
       "original": {
@@ -775,11 +775,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797815796,
-        "narHash": "sha256-DVhh6FBWhNCP/NzgtHKktI8FXm163JDjpX1DCwShFcg=",
+        "lastModified": 1797920665,
+        "narHash": "sha256-yZuW6rHmTeupJsav/wrLQDd98EelpRHY67BN71h4G/A=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "1292bd7ad19090ec8257dbbc5ad5eda19e065f0a",
+        "rev": "69436795f4d77a0db0af50be012a19f746a44517",
         "type": "github"
       },
       "original": {
@@ -922,11 +922,11 @@
         "vpn-confinement": "vpn-confinement"
       },
       "locked": {
-        "lastModified": 1797798579,
-        "narHash": "sha256-qRqdWqTaRcf1ClXG5eI8UUxqlHwblxeh2o8zteTsufs=",
+        "lastModified": 1797918632,
+        "narHash": "sha256-l2zndiaHobttl0wGB1sCx3O7uvLbTy26fYff8TH4pss=",
         "owner": "kiriwalawren",
         "repo": "nixflix",
-        "rev": "0806252ef6240012edcdbbe673993e6810b6e607",
+        "rev": "05aa925f1cd3a9c9002abc188eb7f44d2307fbb9",
         "type": "github"
       },
       "original": {
@@ -940,11 +940,11 @@
         "nixpkgs": "nixpkgs_10"
       },
       "locked": {
-        "lastModified": 1797081500,
-        "narHash": "sha256-9IrIkP24q8lL2Qz/8d5hYRzlhDS9XdkPXGpvbwTc368=",
+        "lastModified": 1797933450,
+        "narHash": "sha256-xjuiIqhOLyxfK163UxnnctDbedzKKRkDQzD9FY74Fig=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "30df15cf202a5afb53eb10139ae6b8dc7ab2c920",
+        "rev": "aad6797258890a23f1199530403b552d09c75ac6",
         "type": "github"
       },
       "original": {
@@ -1081,11 +1081,11 @@
         "treefmt-nix": "treefmt-nix_4"
       },
       "locked": {
-        "lastModified": 1797826110,
-        "narHash": "sha256-9BpxJ/7mKj8uzTO89DHNm6XRuEAg3vCUY8nygkhsf6Q=",
+        "lastModified": 1797918155,
+        "narHash": "sha256-x5QZHWqbmlgsNZq0ZCdkizoHs9B/0MG41YCJCfdgV9g=",
         "owner": "nix-community",
         "repo": "nixpkgs-xr",
-        "rev": "906b005efc3f14085fbaf2f2ccf26b99d95fde47",
+        "rev": "a81f037a1fe9b8da60cd6ccf08f74361a19e2165",
         "type": "github"
       },
       "original": {
@@ -1096,11 +1096,11 @@
     },
     "nixpkgs_10": {
       "locked": {
-        "lastModified": 1796541329,
-        "narHash": "sha256-JrxHJS0a3/yfWFvNxtZHtzHxy4xkAbDoJtRHNwe8sEE=",
-        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "lastModified": 1797333387,
+        "narHash": "sha256-Tc0WyYoS6/KxHqm+f/ooxVXN+gkCKskTbI52wMeiFdI=",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1137158.f13cc2263db2/nixexprs.tar.xz"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143173.0e38b80e8995/nixexprs.tar.xz"
       },
       "original": {
         "type": "tarball",
@@ -1125,11 +1125,11 @@
     },
     "nixpkgs_12": {
       "locked": {
-        "lastModified": 1797842711,
-        "narHash": "sha256-e9QfsTMk8VX5SSHrbWF0R1bLp8v+M5KRfyAlbUY+f+E=",
-        "rev": "60de194ac424df6c3e05d66179667dc3e57ce838",
+        "lastModified": 1797900593,
+        "narHash": "sha256-1uDr8fHKGMhqTYU1phRAVrpZVCwOsaj9l1MA8HP4M94=",
+        "rev": "41313869bff02ea15daf55894dbfa311bb6af095",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable-small/nixos-27.05pre1146866.60de194ac424/nixexprs.tar.xz"
+        "url": "https://releases.nixos.org/nixos/unstable-small/nixos-27.05pre1147353.41313869bff0/nixexprs.tar.xz"
       },
       "original": {
         "type": "tarball",
@@ -1366,11 +1366,11 @@
         "nixpkgs": "nixpkgs_14"
       },
       "locked": {
-        "lastModified": 1797884172,
-        "narHash": "sha256-kboCveZKCh27T9qgJp+RSTDF6lNaj8xhPVv23znKYXg=",
+        "lastModified": 1797937509,
+        "narHash": "sha256-F2v0q1mXaG1j7a/poqJK+wnBZhYG2+74+Tp/Vfi5xeY=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "e85fe4426cf8ca9422467e2da2a8e8a51f5d0b6a",
+        "rev": "c6086b7ddbed5ccb98f2bb4fbf4a4f192ce76a79",
         "type": "github"
       },
       "original": {
@@ -1564,11 +1564,11 @@
         "nixpkgs": "nixpkgs_15"
       },
       "locked": {
-        "lastModified": 1797842411,
-        "narHash": "sha256-8nGcDiriZBI7ROvf+UuLGXMeDtNvRxAADfAHt90TKMo=",
+        "lastModified": 1797928851,
+        "narHash": "sha256-pXkQXqGyuZ4H110nYi+pavdaaCNVsfbCxShLK3Ay378=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "eb3ba250edb172dd250eb0665c8e46b39f6a7e8d",
+        "rev": "89ad41d86bb5421d52198948dcbaf30279c071cc",
         "type": "github"
       },
       "original": {
@@ -1584,11 +1584,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797873081,
-        "narHash": "sha256-NH7JF/kikAFifYR84hZoqeQgruXGCkXDdTG9fQOYHH4=",
+        "lastModified": 1797936035,
+        "narHash": "sha256-yJgwHIiLZM1/LqBW5lQHfhwvqE4QA0AJ0PovCYSmjms=",
         "ref": "refs/heads/main",
-        "rev": "d1889a856d6a87be044ce7ee06618e39b140cab5",
-        "revCount": 9685,
+        "rev": "f6fd7f14265ea27b417bfd65bb222f88c8f46260",
+        "revCount": 9690,
         "type": "git",
         "url": "https://git.sable.moe/SableClient/sable-next"
       },
