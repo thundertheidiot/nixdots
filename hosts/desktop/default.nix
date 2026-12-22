@@ -269,7 +269,6 @@
 
     krita
 
-    qmk
     android-tools
 
     # orca-slicer

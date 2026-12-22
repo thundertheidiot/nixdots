@@ -26,8 +26,6 @@
 
         inherit (final.unstable)
           libreoffice
-          qmk
-          avr-gcc
           kdenlive
           blender
           krita
