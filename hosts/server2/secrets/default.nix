@@ -1,4 +1,4 @@
-{ ... }: {
+{ config, ... }: {
   config = {
     sops.secrets = {
       homepage_env = {
@@ -36,6 +36,30 @@
         sopsFile = ./jellyfin.yaml;
         format = "yaml";
         key = "admin-password";
+      };
+
+      japanese_trainer_oidc = {
+        sopsFile = ./japanese-trainer.yaml;
+        format = "yaml";
+        key = "oidc";
+        owner = "kanidm";
+        restartUnits = [ "japanese-trainer.service" ];
+      };
+
+      japanese_trainer_mcp = {
+        sopsFile = ./japanese-trainer.yaml;
+        format = "yaml";
+        key = "mcp";
+        restartUnits = [ "japanese-trainer.service" ];
+      };
+
+      # albedo proxy reads its key from here
+      albedo_proxy_key = {
+        sopsFile = ./japanese-trainer.yaml;
+        format = "yaml";
+        key = "albedo-proxy";
+        owner = config.meow.user;
+        restartUnits = [ "japanese-trainer.service" ];
       };
 
       meowbot_token = {

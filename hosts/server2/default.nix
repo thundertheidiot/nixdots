@@ -13,6 +13,7 @@
     ./forgejo.nix
     ./home-assistant
     ./homepage.nix
+    ./japanese.nix
     ./jellyfin.nix
     ./kanidm.nix
     ./kavita.nix

@@ -1,7 +1,14 @@
 # Basics
 
 Don't overcomplicate! This is a personal repo, you don't need to handle every edgecase, handling what's present is good enough.
-Don't create integration tests. Keep comments super minimal, never write full senteces with uppercase letters and periods. NEVER EVER TOUCH THE README.
+Don't create integration tests in the repository, you should check that the affected hosts build, and you can test outside of the repo, but there shouldn't be test bloat here.
+NEVER EVER TOUCH THE README. Don't commit on your own, the user will commit.
+
+# Comments
+
+Default to zero comments. A new module should usually have none, at most one or two. Don't explain obvious things, why you picked something, how a service works, etc. These should be communicated to the user in your message, not in comments no one will care to read.
+
+Keep comments super minimal, never write full senteces with uppercase letters and periods.
 
 # Style guide
 

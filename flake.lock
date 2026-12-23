@@ -803,6 +803,26 @@
         "type": "github"
       }
     },
+    "japanese-trainer": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798058299,
+        "narHash": "sha256-3hp1Qy0L53pS2EhvXDq3fqCxuJzTGOQft9+lJtbYTS8=",
+        "owner": "thundertheidiot",
+        "repo": "japanese-trainer",
+        "rev": "649ddd05e8bcec735af6e95e63da8ce30e6b688d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "thundertheidiot",
+        "repo": "japanese-trainer",
+        "type": "github"
+      }
+    },
     "leptos-kotiboksi": {
       "inputs": {
         "crane": "crane",
@@ -1505,6 +1525,7 @@
         "emacs": "emacs",
         "flake-parts": "flake-parts_5",
         "home-manager": "home-manager_3",
+        "japanese-trainer": "japanese-trainer",
         "leptos-kotiboksi": "leptos-kotiboksi",
         "meowbot": "meowbot",
         "naersk": "naersk",

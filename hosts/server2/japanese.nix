@@ -1,0 +1,112 @@
+{
+  config,
+  inputs,
+  infra,
+  lib,
+  ...
+}:
+let
+  inherit (lib) getExe' mkForce;
+  inherit (config.meow) user;
+  inherit (config.sops) placeholder secrets templates;
+
+  port = 8787;
+  proxyPort = 4318;
+  url = "https://${config.meow.dns.names.japanese}";
+in
+{
+  imports = [ inputs.japanese-trainer.nixosModules.default ];
+
+  config = {
+    meow.program.anki = true;
+
+    meow.server.services.japanese = {
+      internal = "jp";
+      inherit port;
+    };
+
+    meow.impermanence.directories = [
+      {
+        path = "/var/lib/japanese-trainer";
+        permissions = "0700";
+        inherit user;
+        group = "users";
+      }
+    ];
+
+    services.japanese-trainer = {
+      enable = true;
+      inherit port;
+      publicUrl = url;
+      reviewDeck = "Kaishi 1.5k";
+      apiTokenFile = secrets.japanese_trainer_mcp.path;
+      oidc = {
+        issuer = "https://${infra.kanidm.nodes.server2.hostname}/oauth2/openid/japanese-trainer";
+        clientSecretFile = secrets.japanese_trainer_oidc.path;
+      };
+      ai = {
+        baseUrl = "http://127.0.0.1:${toString proxyPort}/v1";
+        model = "claude/claude-sonnet-5-6";
+        apiKeyFile = secrets.albedo_proxy_key.path;
+      };
+    };
+
+    systemd.services.japanese-trainer.serviceConfig = {
+      DynamicUser = mkForce false;
+      User = user;
+      Group = "users";
+    };
+
+    services.kanidm.provision.systems.oauth2.japanese-trainer = {
+      displayName = "Japanese trainer";
+      originUrl = "${url}/auth/callback";
+      originLanding = "${url}/";
+      basicSecretFile = secrets.japanese_trainer_oidc.path;
+      preferShortUsername = true;
+      scopeMaps.admins = [
+        "openid"
+        "profile"
+      ];
+    };
+
+    # mcp for the albedo on this host
+    sops.templates."japanese-trainer-mcp.env" = {
+      content = "JAPANESE_TRAINER_TOKEN=${placeholder.japanese_trainer_mcp}";
+      owner = user;
+    };
+
+    home-manager.sharedModules = [
+      ({ config, ... }: {
+        services.albedo.settings.extensions.enabled.proxy = true;
+
+        home.file.".albedo/proxy-key".source =
+          config.lib.file.mkOutOfStoreSymlink secrets.albedo_proxy_key.path;
+
+        systemd.user.services.albedo-proxy = {
+          Unit = {
+            Description = "albedo openai compatible proxy";
+            After = [ "albedo.service" ];
+            Requires = [ "albedo.service" ];
+            StartLimitIntervalSec = 0;
+          };
+
+          Service = {
+            ExecStart = "${getExe' config.programs.albedo.package "albedo"} proxy --foreground --quiet --port ${toString proxyPort}";
+            StandardOutput = "null";
+            Restart = "always";
+            RestartSec = 5;
+          };
+
+          Install.WantedBy = [ "default.target" ];
+        };
+
+        programs.mcp.servers.japanese-trainer = {
+          url = "http://127.0.0.1:${toString port}/mcp";
+          headers.Authorization = "Bearer {env:JAPANESE_TRAINER_TOKEN}";
+        };
+
+        systemd.user.services.albedo.Service.EnvironmentFile = templates."japanese-trainer-mcp.env".path;
+      })
+    ];
+  };
+}

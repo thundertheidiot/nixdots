@@ -88,6 +88,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    japanese-trainer = {
+      url = "github:thundertheidiot/japanese-trainer";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     meowbot = {
       url = "github:thundertheidiot/meowbot";
       inputs.nixpkgs.follows = "nixpkgs";

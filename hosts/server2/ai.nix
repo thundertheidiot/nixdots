@@ -32,7 +32,6 @@ in
       home.enable = true;
       ssh.key = true;
 
-      program.anki = true;
       # for the web mcp
       searx.enable = true;
     };
