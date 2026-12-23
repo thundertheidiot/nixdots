@@ -49,6 +49,7 @@ in
     {
       systemd.user.services.anki-headless = {
         description = "Headless anki for ankiconnect";
+        unitConfig.ConditionUser = config.meow.user;
         wantedBy = [ "default.target" ];
         # webengine gpu process crashes on the offscreen platform
         environment = {
@@ -68,6 +69,7 @@ in
     {
       systemd.user.services.anki-sync = {
         description = "Sync anki over ankiconnect";
+        unitConfig.ConditionUser = config.meow.user;
         serviceConfig.Type = "oneshot";
         # ankiconnect being down is fine, the gui or service just isn't running
         script = ''

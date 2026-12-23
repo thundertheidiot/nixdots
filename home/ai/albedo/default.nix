@@ -8,6 +8,7 @@
 }:
 let
   inherit (lib)
+    escapeShellArgs
     getExe'
     makeBinPath
     mkAfter
@@ -15,7 +16,8 @@ let
     mkMerge
     replaceStrings
     ;
-  inherit (mlib) mkEnOpt;
+  inherit (lib.types) listOf str;
+  inherit (mlib) mkEnOpt mkOpt;
   inherit (builtins) readFile toJSON;
 
   cfg = config.mHome.ai.enable && config.mHome.ai.albedo.enable;
@@ -23,7 +25,18 @@ let
   albedoWebMcp = pkgs.callPackage ./web_mcp { };
 in
 {
-  options.mHome.ai.albedo.enable = mkEnOpt "Set up albedo";
+  options.mHome.ai.albedo = {
+    enable = mkEnOpt "Set up albedo";
+    webFlags =
+      mkOpt (listOf str)
+        [
+          "--allow"
+          "10.0.0.0/8"
+        ]
+        {
+          description = "network flags for albedo web";
+        };
+  };
 
   config = mkIf cfg (mkMerge [
     {
@@ -70,7 +83,7 @@ in
 
         Service = {
           Type = "simple";
-          ExecStart = "${getExe' config.programs.albedo.package "albedo"} web --foreground --no-open --allow 10.0.0.0/8";
+          ExecStart = "${getExe' config.programs.albedo.package "albedo"} web --foreground --no-open ${escapeShellArgs config.mHome.ai.albedo.webFlags}";
           Restart = "on-failure";
           RestartSec = 2;
         };

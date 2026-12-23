@@ -6,6 +6,7 @@
 }:
 {
   imports = [
+    ./ai.nix
     ./disko.nix
     ./dns.nix
     ./media
@@ -56,7 +57,6 @@
 
     meow = {
       workstation.enable = false;
-      home.enable = false;
 
       comin.enable = true;
 
@@ -67,7 +67,6 @@
 
       gpu = "intel";
 
-      ssh.key = false; # there is no user
       ssh.rootKey = true;
 
       dns.enable = true;
