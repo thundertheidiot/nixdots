@@ -152,6 +152,8 @@ in
                           (link "metube" "MeTube" "di:metube")
                         ]}
                         ${group "Services" [
+                          (link "albedo" "Albedo" "mdi:creation")
+                          (link "japanese" "Japanese trainer" "mdi:ideogram-cjk")
                           (link "forgejo" "Forgejo" "di:forgejo")
                           (link "homeassistant" "Home Assistant" "di:home-assistant")
                           (link "syncthing" "Syncthing" "di:syncthing")
