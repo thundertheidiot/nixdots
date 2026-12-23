@@ -94,6 +94,7 @@ in
             settings = {
               "privacy.trackingprotection.enabled" = true;
               "privacy.trackingprotection.socialtracking.enabled" = true;
+              "dom.webgpu.enabled" = true;
               "browser.contentblocking.category" = "strict";
             };
 

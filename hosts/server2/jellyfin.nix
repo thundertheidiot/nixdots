@@ -113,12 +113,6 @@ in
           ];
         };
 
-        # imperative libraries for now
-        libraries = {
-          Movies = mkForce null;
-          Shows = mkForce null;
-        };
-
         # nixflix only creates the user if it's missing
         users.Thunder = {
           policy.isAdministrator = true;
@@ -147,6 +141,91 @@ in
 
       # nixflix opens the data dir up to 0755
       systemd.tmpfiles.settings."10-jellyfin".${dataDir}.d.mode = mkForce "0750";
+    }
+    {
+      # nixflix deletes undeclared libraries
+      # access is stored per user by an id derived from the name
+      nixflix.jellyfin.libraries =
+        let
+          media = "/mnt/storage/media";
+
+          fetchers = type: metadata: images: {
+            inherit type;
+            metadataFetchers = metadata;
+            metadataFetcherOrder = metadata;
+            imageFetchers = images;
+            imageFetcherOrder = images;
+          };
+
+          library = collectionType: dir: typeOptions: {
+            inherit collectionType typeOptions;
+            paths = [ "${media}/${dir}" ];
+            enableRealtimeMonitor = true;
+            enableEmbeddedTitles = false;
+            enableEmbeddedEpisodeInfos = false;
+            # media is read only
+            saveLocalMetadata = false;
+            saveSubtitlesWithMedia = false;
+            # slow without hardware acceleration
+            enableChapterImageExtraction = false;
+            extractChapterImagesDuringLibraryScan = false;
+            enableTrickplayImageExtraction = false;
+            extractTrickplayImagesDuringLibraryScan = false;
+          };
+
+          tmdb = "TheMovieDb";
+          omdb = "The Open Movie Database";
+          frames = [
+            "Embedded Image Extractor"
+            "Screen Grabber"
+          ];
+
+          movies = [
+            (fetchers "Movie" [ tmdb omdb ] (
+              [
+                tmdb
+                omdb
+              ]
+              ++ frames
+            ))
+          ];
+        in
+        {
+          Shows = mkForce null;
+
+          # mkForce, nixflix has its own radarr library with this name
+          Movies = mkForce (library "movies" "movies" movies);
+          "Movies 2" = library "movies" "movies_2" movies;
+          "Anime Movies" = library "movies" "anime-movies" movies;
+
+          Series = library "tvshows" "series" [
+            (fetchers "Series" [ tmdb omdb ] [ tmdb ])
+            (fetchers "Season" [ tmdb ] [ tmdb ])
+            (fetchers "Episode" [ tmdb omdb ] (
+              [
+                tmdb
+                omdb
+              ]
+              ++ frames
+            ))
+          ];
+          Anime = library "tvshows" "anime" [
+            (fetchers "Series" [ "AniDB" tmdb ] [ "AniDB" tmdb ])
+            (fetchers "Season" [ "AniDB" tmdb ] [ "AniDB" tmdb ])
+            (fetchers "Episode" [ "AniDB" tmdb ] ([ tmdb ] ++ frames))
+          ];
+
+          Music = library "music" "music" [ ];
+
+          # metadata comes from yt-dlp's info.json next to the videos
+          Youtube = library "movies" "youtube" [ (fetchers "Movie" [ ] frames) ];
+        };
+
+      nixflix.jellyfin.plugins."YouTube Metadata" = {
+        enable = true;
+        package = pkgs.mpkgs.jellyfin-youtube-metadata;
+        apiName = "YoutubeMetadata";
+      };
     }
     {
       # on top of nixflix's sandbox, media stays read only

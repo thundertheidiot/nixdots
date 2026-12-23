@@ -14,4 +14,5 @@ with pkgs;
   ghidra-mcp = callPackage ./ghidra-mcp.nix { };
   anki-mcp = callPackage ./anki-mcp.nix { };
   jisho-mcp = callPackage ./jisho-mcp.nix { };
+  jellyfin-youtube-metadata = callPackage ./jellyfin-youtube-metadata.nix { };
 }
