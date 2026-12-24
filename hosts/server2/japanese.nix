@@ -49,6 +49,7 @@ in
         model = "claude/claude-sonnet-5-6";
         apiKeyFile = secrets.albedo_proxy_key.path;
       };
+      voicevox.enable = true;
     };
 
     systemd.services.japanese-trainer.serviceConfig = {
