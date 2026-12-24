@@ -12,6 +12,7 @@ let
 
   port = 8787;
   proxyPort = 4318;
+  daemonPort = 4319;
   url = "https://${config.meow.dns.names.japanese}";
 in
 {
@@ -49,6 +50,10 @@ in
         model = "claude/claude-sonnet-5-6";
         apiKeyFile = secrets.albedo_proxy_key.path;
       };
+      albedo = {
+        url = "http://127.0.0.1:${toString daemonPort}";
+        tokenFile = secrets.albedo_daemon_token.path;
+      };
       voicevox.enable = true;
     };
 
@@ -70,9 +75,11 @@ in
       ];
     };
 
-    # mcp for the albedo on this host
-    sops.templates."japanese-trainer-mcp.env" = {
-      content = "JAPANESE_TRAINER_TOKEN=${placeholder.japanese_trainer_mcp}";
+    sops.templates."albedo.env" = {
+      content = ''
+        JAPANESE_TRAINER_TOKEN=${placeholder.japanese_trainer_mcp}
+        ALBEDO_TOKEN=${placeholder.albedo_daemon_token}
+      '';
       owner = user;
     };
 
@@ -106,7 +113,10 @@ in
           headers.Authorization = "Bearer {env:JAPANESE_TRAINER_TOKEN}";
         };
 
-        systemd.user.services.albedo.Service.EnvironmentFile = templates."japanese-trainer-mcp.env".path;
+        systemd.user.services.albedo.Service = {
+          Environment = [ "ALBEDO_PORT=${toString daemonPort}" ];
+          EnvironmentFile = templates."albedo.env".path;
+        };
       })
     ];
   };

@@ -62,6 +62,12 @@
         restartUnits = [ "japanese-trainer.service" ];
       };
 
+      albedo_daemon_token = {
+        sopsFile = ./albedo_daemon_token;
+        format = "binary";
+        restartUnits = [ "japanese-trainer.service" ];
+      };
+
       meowbot_token = {
         sopsFile = ./meowbot_token;
         format = "binary";
