@@ -29,12 +29,12 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "metube";
-  version = "2026.12.17";
+  version = "2026.12.24";
   src = fetchFromGitHub {
     owner = "alexta69";
     repo = "metube";
     tag = finalAttrs.version;
-    hash = "sha256-7KXfoBkjITkedAP+7fqxVhQ6abC+/NcRfQl3l+StsvI=";
+    hash = "sha256-IyZSsaN8p/iHmsZoQ0oSe5N2NwsVlYE46fKQANJj7f4=";
   };
   passthru.autoUpdate.script = writeShellApplication {
     name = "update-metube";
@@ -55,7 +55,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       ;
     pnpm = pnpm_12;
     fetcherVersion = 5;
-    hash = "sha256-5jHXW4NeFY+R36S3XHaC8RS4QFxeuQtHtvntgTGffxo=";
+    hash = "sha256-dO1aLtsLAUC0VYV06z6uSmXj/TLiuw+FWVGftYLMXLk=";
   };
   meta = {
     description = "Self-hosted web GUI for yt-dlp";
