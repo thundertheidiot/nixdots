@@ -3,6 +3,7 @@
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
+  aws-lc,
   openssl,
   sqlite,
   tailwindcss_4,
@@ -19,15 +20,15 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "soulbeet";
-  version = "1.0.0-beta-1";
+  version = "1.0.0";
 
   src = fetchFromGitHub {
     owner = "terry90";
     repo = "soulbeet";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xWhxwniltIdelaWxlXchwXClzFdjPmiPMJ2oCbRm2gQ=";
+    hash = "sha256-FhDje2M3wIbsMT4SRusIHvSaXZZePZCGxO1vdQtLq2k=";
   };
-  cargoHash = "sha256-hPneiAnNTbi+FNNLUxltygAtI6gD69tDH3tUIHM6hbc=";
+  cargoHash = "sha256-kRMpv9peZvLwerPVpQeSZIvJ9m2X5UKr/D/vnHCGu60=";
 
   nativeBuildInputs = [
     pkg-config
@@ -40,16 +41,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
     binaryen
   ];
   buildInputs = [
+    aws-lc
     openssl
     sqlite
   ];
-  # desktop crate needs gtk, web tests need dioxus ssr feature
+  checkType = "debug";
+  # same as upstream ci, desktop crate needs gtk
   cargoTestFlags = [
     "--workspace"
     "--exclude"
     "desktop"
-    "--exclude"
-    "web"
+    "--features"
+    "server,dioxus/server"
+    "--lib"
   ];
   # helper env is cleared, no sleep on path in the sandbox
   checkFlags = [
@@ -91,7 +95,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     name = "update-soulbeet";
     runtimeInputs = [ nix-update ];
     text = ''
-      nix-update --flake --use-github-releases --src-only "$UPDATE_NIX_ATTR_PATH"
+      nix-update --flake --use-github-releases --version-regex '^v([0-9.]+)$' --src-only "$UPDATE_NIX_ATTR_PATH"
       # refresh source and dependencies even on retries
       nix-update --flake --version skip "$UPDATE_NIX_ATTR_PATH"
     '';
