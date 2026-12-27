@@ -24,7 +24,6 @@ in
     ./mail.nix
     # ./urlwatch.nix
     ./website.nix
-    ./wg-friend.nix
     ./wireguard.nix
   ];
 
