@@ -22,6 +22,16 @@ in
           wg_friend_psk = ./secrets/wg_friend_psk;
         };
 
+    # jump host for the agent on server2, it can only reach her ssh port
+    users.groups.friend-jump = { };
+    users.users.friend-jump = {
+      isSystemUser = true;
+      group = "friend-jump";
+      openssh.authorizedKeys.keys = [
+        ''restrict,port-forwarding,permitopen="10.200.0.2:22" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICbg/gTNKVBQoTypq/BA+p4JOcxpl0wT/y/RgyZM3XiN agent@server2''
+      ];
+    };
+
     networking.wg-quick.interfaces.wg-friend = {
       address = [ "10.200.0.1/32" ];
       listenPort = port;
