@@ -68,6 +68,12 @@
         restartUnits = [ "japanese-trainer.service" ];
       };
 
+      anki_sync_password = {
+        sopsFile = ./anki_sync_password;
+        format = "binary";
+        restartUnits = [ "anki-sync-server.service" ];
+      };
+
       meowbot_token = {
         sopsFile = ./meowbot_token;
         format = "binary";
