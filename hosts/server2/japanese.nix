@@ -6,7 +6,7 @@
   ...
 }:
 let
-  inherit (lib) getExe' mkForce;
+  inherit (lib) getExe';
   inherit (config.meow) user;
   inherit (config.sops) placeholder secrets templates;
 
@@ -14,7 +14,11 @@ let
   ankiPort = 27701;
   proxyPort = 4318;
   daemonPort = 4319;
-  url = "https://${config.meow.dns.names.japanese}";
+  publicName = "jp.meowcloud.net";
+  urls = [
+    "https://${publicName}"
+    "https://${config.meow.dns.names.japanese}"
+  ];
   ankiUrl = "https://${config.meow.dns.names.anki}";
 in
 {
@@ -23,27 +27,36 @@ in
   config = {
     meow.server.services.japanese = {
       internal = "jp";
+      expose = [ publicName ];
       inherit port;
+      proxy = target: {
+        locations."/" = {
+          proxyPass = target;
+          recommendedProxySettings = true;
+        };
+        locations."= /api/cards/import" = {
+          proxyPass = target;
+          recommendedProxySettings = true;
+          extraConfig = ''
+            client_max_body_size 2g;
+            proxy_request_buffering off;
+          '';
+        };
+      };
     };
 
     meow.server.services.anki.port = ankiPort;
 
     meow.impermanence.directories = [
       {
-        path = "/var/lib/japanese-trainer";
+        path = "/var/lib/private/japanese-trainer";
         permissions = "0700";
-        inherit user;
-        group = "users";
       }
       {
         path = "/var/lib/private/anki-sync-server";
         permissions = "0700";
       }
     ];
-
-    services.nginx.virtualHosts.${config.meow.dns.names.japanese}.locations."/".extraConfig = ''
-      client_max_body_size 2g;
-    '';
 
     services.nginx.virtualHosts.${config.meow.dns.names.anki}.locations."/".extraConfig = ''
       client_max_body_size 100m;
@@ -64,7 +77,8 @@ in
     services.japanese-trainer = {
       enable = true;
       inherit port;
-      publicUrl = url;
+      address = "0.0.0.0";
+      publicUrl = urls;
       ankiSyncUrl = ankiUrl;
       apiTokenFile = secrets.japanese_trainer_mcp.path;
       oidc = {
@@ -84,19 +98,13 @@ in
       voicevox.enable = true;
     };
 
-    systemd.services.japanese-trainer.serviceConfig = {
-      DynamicUser = mkForce false;
-      User = user;
-      Group = "users";
-    };
-
     services.kanidm.provision.systems.oauth2.japanese-trainer = {
       displayName = "Japanese trainer";
-      originUrl = "${url}/auth/callback";
-      originLanding = "${url}/";
+      originUrl = map (url: "${url}/auth/callback") urls;
+      originLanding = "https://${publicName}/";
       basicSecretFile = secrets.japanese_trainer_oidc.path;
       preferShortUsername = true;
-      scopeMaps.admins = [
+      scopeMaps.users = [
         "openid"
         "profile"
       ];

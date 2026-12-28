@@ -35,17 +35,26 @@ in
         displayName = "vir7ual";
       };
 
+      persons.emax = {
+        displayName = "emax";
+      };
+
       groups.admins.members = [ "thunder" ];
       groups.users.members = [
         "pikkukorppu"
         "thunder"
         "delta"
+        "emax"
       ];
       groups.matrix.members = [
         "pikkukorppu"
         "thunder"
         "delta"
         "vir7ual"
+      ];
+      groups.media.members = [
+        "pikkukorppu"
+        "thunder"
       ];
       groups.unprivileged = { };
       # linked group of the mail ldap application

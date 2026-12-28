@@ -23,7 +23,7 @@ in
     meow.server.services.navidrome = {
       port = 4533;
       expose = [ "navidrome.meowcloud.net" ];
-      protect = [ "users" ];
+      protect = [ "media" ];
       # kanidm login picks the navidrome user, subsonic clients keep their own auth
       proxy = target: {
         locations."/" = {

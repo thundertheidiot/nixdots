@@ -263,7 +263,7 @@ in
         originLanding = "https://${internalName}/";
         basicSecretFile = config.sops.secrets.kanidm_jellyfin.path;
         preferShortUsername = true;
-        scopeMaps.users = [
+        scopeMaps.media = [
           "openid"
           "profile"
           "groups"

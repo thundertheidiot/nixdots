@@ -810,11 +810,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798464990,
-        "narHash": "sha256-k5H8JqGk7bMKEMY7HH8wCcGTrzrNNJ8W31rXCq3tebE=",
+        "lastModified": 1798500391,
+        "narHash": "sha256-BoxDL4bKgpvl5FJu8Jf/xJRjou1qEf7ebo8Xs1ZFz/Q=",
         "owner": "thundertheidiot",
         "repo": "japanese-trainer",
-        "rev": "ce7cca989031ad227347dac96403260088c4a641",
+        "rev": "ecb1a4c001ca9a9d1e53669cafe36782160b5876",
         "type": "github"
       },
       "original": {
