@@ -12,6 +12,7 @@
   ./kanidm
   ./keyboard
   ./monitor.nix
+  ./notify.nix
   ./old-tv
   ./overlay.nix
   ./programs

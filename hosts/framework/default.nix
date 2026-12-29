@@ -126,6 +126,7 @@
     rice = "minimal";
 
     comin.enable = true;
+    notify.enable = true;
 
     displaylink = true;
 

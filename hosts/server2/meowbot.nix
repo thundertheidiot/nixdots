@@ -1,15 +1,24 @@
 {
   config,
   inputs,
+  lib,
   ...
 }:
 let
+  inherit (lib) genAttrs genAttrs' nameValuePair;
   inherit (config.vpnNamespaces.airvpn) namespaceAddress;
   creds = "/run/credentials/meowbot.service";
   arr = name: port: {
     url = "http://${namespaceAddress}:${toString port}";
     header_files."X-Api-Key" = "${creds}/${name}";
   };
+
+  notifyPort = 8420;
+  notifyHosts = [
+    "desktop"
+    "framework"
+    "server2"
+  ];
 in
 {
   imports = [ inputs.meowbot.nixosModules.default ];
@@ -22,9 +31,24 @@ in
       }
     ];
 
+    meow.server.services.meowbot.port = notifyPort;
+
+    sops.secrets = genAttrs' notifyHosts (
+      host:
+      nameValuePair "notify_${host}" {
+        sopsFile = ../../sops/notify + "/${host}";
+        format = "binary";
+        restartUnits = [ "meowbot.service" ];
+      }
+    );
+
     services.meowbot = {
       enable = true;
       accessTokenFile = config.sops.secrets.meowbot_token.path;
+
+      credentials = genAttrs' notifyHosts (
+        host: nameValuePair "notify-${host}" config.sops.secrets."notify_${host}".path
+      );
 
       settings = {
         matrix = {
@@ -62,6 +86,17 @@ in
           };
           sonarr.web_url = "https://sonarr.nya.meowcloud.net";
           music.api_key_file = "${creds}/navidrome";
+          notify = {
+            listen = "127.0.0.1:${toString notifyPort}";
+            room = "!fYGDJQGBbWMrozvVsOPV5uwTar0gHMygVmCwNLW9Vqw";
+            mention = [ "@thunder:meowcloud.net" ];
+            reply_user = "@thunder:meowcloud.net";
+            sources = genAttrs notifyHosts (host: {
+              machine = host;
+              harness = "albedo";
+              token_file = "${creds}/notify-${host}";
+            });
+          };
         };
       };
     };

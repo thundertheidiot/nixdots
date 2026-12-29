@@ -34,6 +34,8 @@ in
 
       # for the web mcp
       searx.enable = true;
+
+      notify.enable = true;
     };
 
     home-manager.sharedModules = [

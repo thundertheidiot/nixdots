@@ -25,6 +25,23 @@ creation_rules:
           - *admin
           - *desk
           - *framework
+  - path_regex: sops/notify/desktop$
+    key_groups:
+      - age:
+          - *admin
+          - *desk
+          - *server
+  - path_regex: sops/notify/framework$
+    key_groups:
+      - age:
+          - *admin
+          - *framework
+          - *server
+  - path_regex: sops/notify/server2$
+    key_groups:
+      - age:
+          - *admin
+          - *server
   - path_regex: hosts/uwu/secrets/[^/]+$
     key_groups:
       - age:
