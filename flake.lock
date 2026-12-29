@@ -887,11 +887,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798555454,
-        "narHash": "sha256-SY+cv9+ehCDs08bJdDynQhHiLzmUb0zI3V7yUVK4GJc=",
+        "lastModified": 1798564808,
+        "narHash": "sha256-OBuX2eZQAHDPlYs04owxUbRsIlo+7Ptpvt9VjqNNSZI=",
         "owner": "thundertheidiot",
         "repo": "meowbot",
-        "rev": "1e864cbba3a6d890245ca07e99a0503ba1f07fd8",
+        "rev": "a5c0eab6fd99196a5d7e5bdafc0038b9c074e01d",
         "type": "github"
       },
       "original": {
