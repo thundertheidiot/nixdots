@@ -139,6 +139,21 @@
         "type": "github"
       }
     },
+    "crane_2": {
+      "locked": {
+        "lastModified": 1797626930,
+        "narHash": "sha256-nyuiKlVSUR0uSPxoChkjRiOyr9zib9OAqIDFeCLYntU=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "d34be037e76a38deabf3b0e5605781e667f806f0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -882,16 +897,17 @@
     },
     "meowbot": {
       "inputs": {
+        "crane": "crane_2",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1798564808,
-        "narHash": "sha256-OBuX2eZQAHDPlYs04owxUbRsIlo+7Ptpvt9VjqNNSZI=",
+        "lastModified": 1798572695,
+        "narHash": "sha256-3zL+SP76tPCpDk1FrfidPJKjNsnxO6HZQuksIZH29f4=",
         "owner": "thundertheidiot",
         "repo": "meowbot",
-        "rev": "a5c0eab6fd99196a5d7e5bdafc0038b9c074e01d",
+        "rev": "477f4aab74713b16f68fb41c3c016dda9d9c257b",
         "type": "github"
       },
       "original": {
