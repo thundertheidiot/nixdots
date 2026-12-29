@@ -52,15 +52,14 @@
         "pyproject-nix": "pyproject-nix",
         "tg": "tg",
         "treefmt-nix": "treefmt-nix",
-        "usage-core": "usage-core",
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1798459104,
-        "narHash": "sha256-2qqzhpRQY2a2gSzOoWplOUQz4QjPsUkpnGHtds1521A=",
+        "lastModified": 1798548429,
+        "narHash": "sha256-e+aggEhEE7IowSLKq6hdvawUUk+Tf+wXp6y2mH+SDio=",
         "ref": "refs/heads/main",
-        "rev": "973d711dbb19806ba984651ff62bef60059b107b",
-        "revCount": 5236,
+        "rev": "e6d5848fc377a1ded33f70a06370fb19584fb669",
+        "revCount": 5302,
         "type": "git",
         "url": "https://tangled.org/okami.mom/albedo"
       },
@@ -1796,24 +1795,6 @@
         "owner": "numtide",
         "repo": "treefmt-nix",
         "type": "github"
-      }
-    },
-    "usage-core": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792887416,
-        "narHash": "sha256-4F7zfg53OT8OzWcZ7IQsz8+39MW9e2PhWH9ZnbJwVTk=",
-        "ref": "main",
-        "rev": "4d3aaca676265ee8f9000508b1b15d94d4edd240",
-        "revCount": 14,
-        "type": "git",
-        "url": "https://tangled.org/ptr.pet/provide-usage"
-      },
-      "original": {
-        "ref": "main",
-        "rev": "4d3aaca676265ee8f9000508b1b15d94d4edd240",
-        "type": "git",
-        "url": "https://tangled.org/ptr.pet/provide-usage"
       }
     },
     "uv2nix": {

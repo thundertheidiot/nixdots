@@ -4,7 +4,7 @@
 }:
 buildFHSEnv rec {
   pname = "glide-browser";
-  version = "0.1.67a";
+  version = "0.1.68a";
 
   # yes, all of this is required for webgl to work
   targetPkgs =
@@ -41,7 +41,7 @@ buildFHSEnv rec {
   passthru.autoUpdate.args = [ "--version=unstable" ];
   passthru.src = fetchzip {
     url = "https://github.com/glide-browser/glide/releases/download/${version}/glide.linux-x86_64.tar.xz";
-    hash = "sha256-Aq3dJRt0PPRtlwXJd3D06BgFt/W5/zc8mGKlai9Bqns=";
+    hash = "sha256-M1nkTuSCSSTHvLE71yonCq5/cuQuEPiRPTNbjVT+koE=";
   };
 
   runScript = "${passthru.src}/glide";

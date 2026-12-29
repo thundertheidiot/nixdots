@@ -12,11 +12,11 @@
   xdg-desktop-portal-gtk,
 }:
 let
-  version = "0.24.6";
+  version = "0.25.0";
 
   photocraft = fetchzip {
     url = "https://github.com/storytold/photocraft/releases/download/v${version}/photocraft-${version}-linux-x86_64.tar.gz";
-    hash = "sha256-CP8ulqBa3bk16ILu6sNMAKtPX0qTc/fI7kWvO+iAB0U=";
+    hash = "sha256-GJGN+ClL3QX8CWDPFL2UXviwiGqx1QVELiHvVCsAv28=";
   };
 
   inherit (lib) getExe';
