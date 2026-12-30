@@ -509,6 +509,12 @@
 
           jobs.build-matrix = {
             needs = [ "update-lockfile" ];
+            # old builds only feed the diff
+            continue-on-error = "\${{ matrix.lock == 'old' }}";
+            strategy.matrix.lock = [
+              "old"
+              "new"
+            ];
             strategy.matrix.target =
               let
                 # inherit (lib) concatStringsSep;
@@ -516,22 +522,26 @@
                 # join = concatStringsSep " ";
 
                 vpsPackage = hostPackage "vps";
+                server2Package = hostPackage "server2";
                 # frameworkPackage = hostPackage "framework";
                 # fwPkgs = map frameworkPackage;
               in
               [
                 (vpsPackage "leptos-kotiboksi")
+                (server2Package "mpkgs.soulbeet")
+                "nixosConfigurations.server2.config.services.meowbot.package"
                 # (join (fwPkgs ["krita" "blender"]))
               ];
           }
           // mkBasicNix [
             {
               name = "Download flake.lock";
+              "if" = "\${{ matrix.lock == 'new' }}";
               uses = "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"; # v4
               "with".name = "flake-lock";
             }
             {
-              name = "Build \${{ matrix.target }}";
+              name = "Build \${{ matrix.target }} (\${{ matrix.lock }})";
               run = ''
                 for i in ''${{ matrix.target }}; do
                   nix build .#$i --print-build-logs --accept-flake-config
