@@ -1,0 +1,24 @@
+workflows:
+  server2:
+    when:
+      - event: push
+        branch: main
+      - event: manual
+    engine: microvm
+    image: nixos
+    steps:
+      - name: build server2
+        command: build-host server2
+
+  vps:
+    when:
+      - event: push
+        branch: main
+      - event: manual
+    engine: microvm
+    image: nixos
+    steps:
+      - name: build vps
+        command: build-host vps
+      - name: push vps to cachix
+        command: push-host vps

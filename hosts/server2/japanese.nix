@@ -95,7 +95,6 @@ in
         url = "http://127.0.0.1:${toString daemonPort}";
         tokenFile = secrets.albedo_daemon_token.path;
       };
-      voicevox.enable = true;
     };
 
     services.kanidm.provision.systems.oauth2.japanese-trainer = {

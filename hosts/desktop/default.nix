@@ -108,6 +108,7 @@
     rice = "glass";
 
     comin.enable = true;
+    cache.enable = true;
     notify.enable = true;
 
     boot.efi = true;

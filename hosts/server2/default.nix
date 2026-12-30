@@ -7,6 +7,7 @@
 {
   imports = [
     ./ai.nix
+    ./cache.nix
     ./disko.nix
     ./dns.nix
     ./media
@@ -17,14 +18,17 @@
     ./jellyfin.nix
     ./kanidm.nix
     ./kavita.nix
+    ./limits.nix
     ./meowbot.nix
     ./metube.nix
     ./monitoring
     ./navidrome.nix
     ./secrets
     ./soulbeet.nix
+    ./spindle.nix
     ./syncthing.nix
     # ./urlwatch.nix
+    ./voicevox.nix
     ./wireguard.nix
   ];
 

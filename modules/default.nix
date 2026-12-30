@@ -1,6 +1,7 @@
 [
   ./base.nix
   ./boot.nix
+  ./cache.nix
   ./comin.nix
   ./dns.nix
   ./displaylink.nix

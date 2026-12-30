@@ -74,6 +74,16 @@
         restartUnits = [ "anki-sync-server.service" ];
       };
 
+      harmonia_key = {
+        sopsFile = ./harmonia_key;
+        format = "binary";
+      };
+
+      spindle_key = {
+        sopsFile = ./spindle_key;
+        format = "binary";
+      };
+
       meowbot_token = {
         sopsFile = ./meowbot_token;
         format = "binary";

@@ -78,6 +78,7 @@
     noctalia.inputs.nixpkgs.follows = "nixpkgs";
 
     # server
+    tangled.url = "git+https://tangled.org/tangled.org/core";
     nixflix = {
       url = "github:kiriwalawren/nixflix";
       inputs.nixpkgs.follows = "nixpkgs";
