@@ -129,3 +129,11 @@ resource "hcloud_rdns" "vps" {
   ip_address = each.value
   dns_ptr    = "mail.${local.domain}"
 }
+
+# atproto
+resource "porkbun_dns_record" "handle" {
+  domain     = "meowcloud.net"
+  subdomain  = "_atproto.thunder"
+  type       = "TXT"
+  content    = "did=did:plc:jmnkug5wk5sjr6dhljfkjewu"
+}
