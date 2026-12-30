@@ -53,6 +53,8 @@
         obs-studio = prev.obs-studio.override { browserSupport = false; };
 
         # functionality fixes
+        voicevox-engine = prev.voicevox-engine.overrideAttrs { dontCheckPythonMetadata = true; };
+
         tmc-cli = prev.tmc-cli.overrideAttrs (old: {
           nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.pkg-config ];
           buildInputs = (old.buildInputs or [ ]) ++ [ final.zstd ];

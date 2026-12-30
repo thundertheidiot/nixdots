@@ -36,6 +36,7 @@ in
       gdu
       killall
       which
+      python315
 
       btop
       (if config.meow.workstation.enable then neovim else vim)

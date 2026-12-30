@@ -2,6 +2,7 @@
   config,
   infra,
   lib,
+  options,
   ...
 }:
 let
@@ -64,6 +65,13 @@ in
           + "deny all;\n";
       in
       mkIf config.meow.dns.enable {
+        # list definitions replace the option default
+        services.nginx.checkConfig.skips = options.services.nginx.checkConfig.skips.default ++ [
+          "proxy_set_header_redefinition"
+          "if_is_evil"
+          "stale_dns_cache"
+        ];
+
         services.nginx.virtualHosts = mapAttrs' (
           serviceName: service:
           nameValuePair names.${serviceName} (mkMerge [

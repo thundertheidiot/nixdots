@@ -11,10 +11,15 @@ _build host:
 cached_hosts := "framework server2 vps"
 cache:
   #!/usr/bin/env bash
+  set -euo pipefail
   for h in {{cached_hosts}}; do
     echo $h
     just _build $h | cachix push meowos
   done
+
+update *inputs: prefetch
+  nix flake update --accept-flake-config {{inputs}}
+  just cache
 
 switch host="":
   just _rebuild switch "{{host}}"
