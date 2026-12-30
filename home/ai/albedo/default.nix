@@ -50,7 +50,10 @@ in
         settings.extensions.enabled.hooks = true;
       };
 
-      programs.albedo.skills.review-artifact = inputs.review-artifact.packages."${pkgs.system}".default;
+      programs.albedo.skills = {
+        matrix-ping = ./matrix-ping;
+        review-artifact = inputs.review-artifact.packages."${pkgs.system}".default;
+      };
 
       # searxng search + trafilatura fetch, see ./web_mcp
       programs.mcp.servers.web = {
