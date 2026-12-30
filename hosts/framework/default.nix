@@ -88,6 +88,7 @@
       mHome.ai.enable = true;
       mHome.ai.albedo.enable = true;
       mHome.ai.opencode.enable = true;
+      mHome.tangled.enable = true;
 
       meowEmacs.package = "emacs-pwayl";
 

@@ -1,0 +1,18 @@
+when:
+  - event: manual
+
+engine: microvm
+image: nixos
+
+steps:
+  - name: update flake inputs
+    command: nix run .#ci-update-inputs
+
+  - name: update packages
+    command: nix run .#ci-update-packages
+
+  - name: open pull request
+    command: nix run .#ci-open-packages-pr
+
+  - name: report failed packages
+    command: nix run .#ci-report-failed

@@ -55,6 +55,14 @@
         # functionality fixes
         voicevox-engine = prev.voicevox-engine.overrideAttrs { dontCheckPythonMetadata = true; };
 
+        # removed in lz4 1.11, nixpkgs#607493
+        basalt-monado = prev.basalt-monado.overrideAttrs (old: {
+          postPatch = (old.postPatch or "") + ''
+            substituteInPlace thirdparty/ros/ros_comm/utilities/roslz4/src/lz4s.c \
+              --replace-fail LZ4_compress_limitedOutput LZ4_compress_default
+          '';
+        });
+
         tmc-cli = prev.tmc-cli.overrideAttrs (old: {
           nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.pkg-config ];
           buildInputs = (old.buildInputs or [ ]) ++ [ final.zstd ];

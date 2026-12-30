@@ -5,6 +5,7 @@
     inputs.actions.flakeModules.default
 
     ./actions.nix
+    ./ci.nix
     ./mksystem.nix
     ./nixos-configurations.nix
     ./pkgs.nix

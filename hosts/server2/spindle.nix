@@ -62,15 +62,28 @@ in
 
             environment.systemPackages = [
               pkgs.cachix
+              tangled.packages.${pkgs.stdenv.hostPlatform.system}.cli
               # the daemon takes max-jobs and cores from its client
               (pkgs.writeShellApplication {
-                name = "build-host";
+                name = "build";
                 text = ''
                   nix build --no-link --print-out-paths --print-build-logs --no-accept-flake-config \
                     --store '${store}' --eval-store auto \
                     --option extra-substituters '${store}&trusted=true' \
                     --max-jobs ${toString max-jobs} --cores ${toString cores} \
-                    ".#nixosConfigurations.$1.config.system.build.toplevel"
+                    "$@"
+                '';
+              })
+              (pkgs.writeShellApplication {
+                name = "host-store";
+                text = ''
+                  NIX_REMOTE='${store}' exec "$@"
+                '';
+              })
+              (pkgs.writeShellApplication {
+                name = "build-host";
+                text = ''
+                  build ".#nixosConfigurations.$1.config.system.build.toplevel"
                 '';
               })
               (pkgs.writeShellApplication {
