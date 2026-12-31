@@ -161,11 +161,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798735384,
-        "narHash": "sha256-hmPSm2TJrEM/soKfm5+q1h4hXsvf99ZMvVZ9TiwOYRk=",
+        "lastModified": 1798760531,
+        "narHash": "sha256-qw05ayvkv0SNJHPM4GVa5kVM8uqU9eg0I6IZPxem+ic=",
         "ref": "refs/heads/main",
-        "rev": "d063a255149c3372fbd9cb01618b4175bf9519e1",
-        "revCount": 10,
+        "rev": "eb24d02b8c7c76eec5db12a877969ca5319e644e",
+        "revCount": 12,
         "type": "git",
         "url": "https://tangled.org/thunder.meowcloud.net/dashboard"
       },
