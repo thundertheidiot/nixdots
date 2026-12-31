@@ -210,11 +210,11 @@
         "org-defblock": "org-defblock"
       },
       "locked": {
-        "lastModified": 1797515868,
-        "narHash": "sha256-LsL+4EvjDZT4l+219d3sCgA1TdqVyNmhZkIDTXgFzwk=",
+        "lastModified": 1798709453,
+        "narHash": "sha256-TAPgkEsDtQXOwnrzY2oCMMXLKxham9eX9TPr1AmtCtY=",
         "owner": "thundertheidiot",
         "repo": "emacs",
-        "rev": "9ef84246331718f8c54d35c769dc0a676ea80239",
+        "rev": "663264562037f34e11522931e8b7feb4dca74a54",
         "type": "github"
       },
       "original": {
@@ -280,17 +280,17 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1794419138,
-        "narHash": "sha256-KjQbnWTenfn0OxNrFGydkNAm+ISxkA6jXqEuTIDDtwk=",
-        "ref": "refs/heads/master",
-        "rev": "57394a20ed40ca1767880baa2bfd4aac53934e76",
-        "revCount": 1257,
-        "type": "git",
-        "url": "https://codeberg.org/ezemtsov/ewm.git"
+        "lastModified": 1798576836,
+        "narHash": "sha256-2YrF1QsQd8hrv51K2jnIz05Pjc9LWFxVmisKIjVZs6g=",
+        "owner": "ezemtsov",
+        "repo": "ewm",
+        "rev": "36087a6a6558dc6fb14b502b56ea5f92edacd88a",
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "https://codeberg.org/ezemtsov/ewm.git"
+        "owner": "ezemtsov",
+        "repo": "ewm",
+        "type": "github"
       }
     },
     "fenix": {
