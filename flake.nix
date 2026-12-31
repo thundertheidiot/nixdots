@@ -58,7 +58,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    emacs.url = "github:thundertheidiot/emacs";
+    emacs.url = "git+https://tangled.org/thunder.meowcloud.net/emacs";
     emacs.inputs.nixpkgs.follows = "nixpkgs";
 
     catppuccin.url = "github:catppuccin/nix";
