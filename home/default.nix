@@ -11,6 +11,7 @@
     ./navidrome-sync.nix
     ./programs
     ./shell.nix
+    ./ssh.nix
     ./theme
   ];
 }

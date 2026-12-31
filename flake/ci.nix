@@ -18,11 +18,12 @@
           inherit name;
           runtimeInputs = [ pkgs.jq ];
           runtimeEnv = runtimeEnv // {
-            BRANCH = branch;
-            TITLE = title;
             TANGLED_INTERACTIVE = "never";
           };
           text = ''
+            branch="${branch}"
+            title="${title}"
+
             if git diff --quiet -- pkgs/ flake.lock; then
               echo "nothing to update"
               exit 0
@@ -31,17 +32,17 @@
             TANGLED_PASSWORD="$TANGLED_APP_PASSWORD" tangled auth login thunder.meowcloud.net
             tangled auth setup-git
 
-            git switch -C "$BRANCH"
+            git switch -C "$branch"
             git add pkgs/ flake.lock
-            git -c user.name=spindle -c user.email=spindle@meowcloud.net commit -m "$TITLE"
-            git push --force "$TANGLED_REPO_URL" "HEAD:refs/heads/$BRANCH"
+            git -c user.name=spindle -c user.email=spindle@meowcloud.net commit -m "$title"
+            git push --force "$TANGLED_REPO_URL" "HEAD:refs/heads/$branch"
 
             if pull=$(tangled pull view --no-patch --template json | jq -er .uri); then
               tangled pull resubmit "$pull" --head HEAD
               tangled pull edit "$pull" --body - < "$UPDATE_DIR/body.md"
             else
-              tangled pull create --from "$BRANCH" --to "$TANGLED_REPO_DEFAULT_BRANCH" \
-                --title "$TITLE" --body - < "$UPDATE_DIR/body.md"
+              tangled pull create --from "$branch" --to "$TANGLED_REPO_DEFAULT_BRANCH" \
+                --title "$title" --body - < "$UPDATE_DIR/body.md"
             fi
           '';
         };
@@ -206,8 +207,8 @@
 
       packages.ci-open-inputs-pr = mkOpenPr {
         name = "ci-open-inputs-pr";
-        branch = "updates/manual-flake-inputs";
-        title = "chore(deps): update flake inputs";
+        branch = "updates/inputs/\${TANGLED_INPUT_INPUTS// /-}";
+        title = "chore(deps): update $TANGLED_INPUT_INPUTS";
       };
     };
 }

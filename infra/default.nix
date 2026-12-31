@@ -31,10 +31,15 @@ let
           v6 = "2a01:4f9:c010:9973::1";
         };
         wg = "10.100.0.1";
+        ssh = {
+          user = "root";
+          port = 69;
+        };
       };
       server2 = {
         lan = "192.168.101.111";
         wg = "10.100.0.3";
+        ssh.user = "root";
       };
       desktop = {
         lan = "192.168.101.100";
@@ -43,7 +48,10 @@ let
       framework.wg = "10.100.0.4";
       phone.wg = "10.100.0.6";
       delta.wg = "10.100.0.10";
-      uwu.wg = "10.100.0.2";
+      uwu = {
+        wg = "10.100.0.2";
+        ssh.user = "root";
+      };
     };
 
     networks = {

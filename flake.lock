@@ -210,17 +210,17 @@
         "org-defblock": "org-defblock"
       },
       "locked": {
-        "lastModified": 1798709453,
-        "narHash": "sha256-TAPgkEsDtQXOwnrzY2oCMMXLKxham9eX9TPr1AmtCtY=",
-        "owner": "thundertheidiot",
-        "repo": "emacs",
-        "rev": "663264562037f34e11522931e8b7feb4dca74a54",
-        "type": "github"
+        "lastModified": 1798725841,
+        "narHash": "sha256-f4GcAZZrlC2TF5X9Cvp3zA4t6drpzWDnQ7t/jlEYd0Q=",
+        "ref": "refs/heads/main",
+        "rev": "3126d2f1a9e568b050c98bd4cb8a8d6be43451a9",
+        "revCount": 369,
+        "type": "git",
+        "url": "https://tangled.org/thunder.meowcloud.net/emacs"
       },
       "original": {
-        "owner": "thundertheidiot",
-        "repo": "emacs",
-        "type": "github"
+        "type": "git",
+        "url": "https://tangled.org/thunder.meowcloud.net/emacs"
       }
     },
     "emacs-overlay": {
@@ -980,11 +980,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798630147,
-        "narHash": "sha256-7X+PYmWgoTwJVFEs9g+KXIGqlos0+o2SOaW4kMXTEwI=",
+        "lastModified": 1798727266,
+        "narHash": "sha256-Ifqp7324LB+LWs5kq5jLh1DEie4F0UA6EMzAbd/kXI0=",
         "owner": "thundertheidiot",
         "repo": "japanese-trainer",
-        "rev": "0be79edbeca2c2d7dd1b3fe0e233e33e78ab1f93",
+        "rev": "8222c538da70c14c94b43fa8676f1572f2fa0f90",
         "type": "github"
       },
       "original": {
@@ -1040,11 +1040,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798573474,
-        "narHash": "sha256-1nIfGYDi6NQZSKxdEbQuWx9Ef+oPhIwTO80//SGO9qA=",
+        "lastModified": 1798727265,
+        "narHash": "sha256-te+8KwL2ZDqta6kaa1dchLoRRzD4mre+ioAoHRD9L+g=",
         "owner": "thundertheidiot",
         "repo": "meowbot",
-        "rev": "fe6cdfa6f685e4519f8b886e5e3d5351698c0170",
+        "rev": "bb4c91c2224b9ffae1e0a889fbd333cde97f8011",
         "type": "github"
       },
       "original": {
