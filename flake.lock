@@ -1000,17 +1000,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1798727266,
-        "narHash": "sha256-Ifqp7324LB+LWs5kq5jLh1DEie4F0UA6EMzAbd/kXI0=",
-        "owner": "thundertheidiot",
-        "repo": "japanese-trainer",
-        "rev": "8222c538da70c14c94b43fa8676f1572f2fa0f90",
-        "type": "github"
+        "lastModified": 1798755368,
+        "narHash": "sha256-69pTFBY7iXVTuBpG1dLH2hIOwHlSBmv+UjSwXb3qzvY=",
+        "ref": "refs/heads/main",
+        "rev": "2fb11f8059bec95b80db8c679cd05b060aa75413",
+        "revCount": 122,
+        "type": "git",
+        "url": "https://tangled.org/thunder.meowcloud.net/japanese-trainer"
       },
       "original": {
-        "owner": "thundertheidiot",
-        "repo": "japanese-trainer",
-        "type": "github"
+        "type": "git",
+        "url": "https://tangled.org/thunder.meowcloud.net/japanese-trainer"
       }
     },
     "leptos-kotiboksi": {

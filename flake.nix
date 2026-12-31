@@ -93,7 +93,7 @@
     };
 
     japanese-trainer = {
-      url = "github:thundertheidiot/japanese-trainer";
+      url = "git+https://tangled.org/thunder.meowcloud.net/japanese-trainer";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
