@@ -1060,17 +1060,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1798727265,
-        "narHash": "sha256-te+8KwL2ZDqta6kaa1dchLoRRzD4mre+ioAoHRD9L+g=",
-        "owner": "thundertheidiot",
-        "repo": "meowbot",
-        "rev": "bb4c91c2224b9ffae1e0a889fbd333cde97f8011",
-        "type": "github"
+        "lastModified": 1798760591,
+        "narHash": "sha256-jOrNl9fYXP0rLqCju0OXJgtxDnHOeHetOtlMVkNBD/s=",
+        "ref": "refs/heads/main",
+        "rev": "9d584a3e5d053cc964dcfa86586ebc639abe2fb1",
+        "revCount": 25,
+        "type": "git",
+        "url": "https://tangled.org/thunder.meowcloud.net/meowbot"
       },
       "original": {
-        "owner": "thundertheidiot",
-        "repo": "meowbot",
-        "type": "github"
+        "type": "git",
+        "url": "https://tangled.org/thunder.meowcloud.net/meowbot"
       }
     },
     "microvm": {

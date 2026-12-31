@@ -98,7 +98,7 @@
     };
 
     meowbot = {
-      url = "github:thundertheidiot/meowbot";
+      url = "git+https://tangled.org/thunder.meowcloud.net/meowbot";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
