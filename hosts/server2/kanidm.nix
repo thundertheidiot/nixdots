@@ -20,6 +20,7 @@ in
         mailAddresses = [
           "thundertheidiot@proton.me"
           "thunder@meowcloud.net"
+          "vibecoded@meowcloud.net"
         ];
       };
 
