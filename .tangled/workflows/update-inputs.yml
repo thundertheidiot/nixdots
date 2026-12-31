@@ -6,7 +6,7 @@ image: nixos
 
 steps:
   - name: update inputs and build packages
-    command: nix run .#ci-build-package
+    command: nix run .#ci-update-inputs
 
   - name: open pull request
     command: nix run .#ci-open-inputs-pr

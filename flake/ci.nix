@@ -47,27 +47,10 @@
         };
     in
     {
-      packages.ci-update-inputs = writeShellApplication {
-        name = "ci-update-inputs";
-        inherit runtimeEnv;
-        text = ''
-          mkdir -p "$UPDATE_DIR"
-          cp flake.lock "$UPDATE_DIR/old.lock"
-          nix flake update albedo
-          if ! git diff --quiet -- flake.lock; then
-            build .#nixosConfigurations.framework.config.home-manager.users.thunder.programs.albedo.package || {
-              echo "albedo failed to build, dropping the input update"
-              git checkout -- flake.lock
-            }
-          fi
-        '';
-      };
-
       packages.ci-update-packages = writeShellApplication {
         name = "ci-update-packages";
         inherit runtimeEnv;
         runtimeInputs = [
-          config.packages.flake-diff
           pkgs.diffutils
           pkgs.jq
           pkgs.nix-update
@@ -76,8 +59,9 @@
           body="$UPDATE_DIR/body.md"
           before="$UPDATE_DIR/before.patch"
           failed="$UPDATE_DIR/failed"
+          mkdir -p "$UPDATE_DIR"
           : > "$failed"
-          printf 'Automated custom package updates. Each changed package was built successfully.\n\n' > "$body"
+          printf 'Automated updates. Each changed package was built successfully.\n\n' > "$body"
 
           policies=$(nix eval --json .#packageUpdates)
 
@@ -131,6 +115,40 @@
             printf '\nFailed to update, left unchanged:\n' >> "$body"
             cat "$failed" >> "$body"
           fi
+        '';
+      };
+
+      packages.ci-update-flake = writeShellApplication {
+        name = "ci-update-flake";
+        inherit runtimeEnv;
+        runtimeInputs = [
+          config.packages.flake-diff
+          pkgs.just
+        ];
+        text = ''
+          body="$UPDATE_DIR/body.md"
+          cp flake.lock "$UPDATE_DIR/old.lock"
+
+          # errexit is off in here
+          try() {
+            local host
+            nix flake update || return
+            git diff --quiet -- flake.lock && return 0
+
+            host-store just prefetch || return
+            for host in server2 vps framework; do
+              echo "== $host"
+              build-host "$host" || return
+            done
+            printf '\nAll flake inputs updated, the server2, vps and framework builds passed.\n' >> "$body"
+          }
+
+          if ! try; then
+            echo "flake.lock update failed, dropping it"
+            git checkout -- flake.lock
+            echo "- flake.lock" >> "$UPDATE_DIR/failed"
+            printf '\nThe full flake.lock update failed and was left out.\n' >> "$body"
+          fi
 
           if ! git diff --quiet -- flake.lock; then
             echo >> "$body"
@@ -140,10 +158,10 @@
         '';
       };
 
-      packages.ci-open-packages-pr = mkOpenPr {
-        name = "ci-open-packages-pr";
-        branch = "updates/custom-packages";
-        title = "chore(deps): update custom packages";
+      packages.ci-open-update-pr = mkOpenPr {
+        name = "ci-open-update-pr";
+        branch = "updates/scheduled";
+        title = "chore(deps): update flake.lock and packages";
       };
 
       packages.ci-report-failed = writeShellApplication {
@@ -157,8 +175,8 @@
         '';
       };
 
-      packages.ci-build-package = writeShellApplication {
-        name = "ci-build-package";
+      packages.ci-update-inputs = writeShellApplication {
+        name = "ci-update-inputs";
         inherit runtimeEnv;
         runtimeInputs = [ config.packages.flake-diff ];
         text = ''
@@ -190,49 +208,6 @@
         name = "ci-open-inputs-pr";
         branch = "updates/manual-flake-inputs";
         title = "chore(deps): update flake inputs";
-      };
-
-      packages.ci-update-flake = writeShellApplication {
-        name = "ci-update-flake";
-        inherit runtimeEnv;
-        text = ''
-          mkdir -p "$UPDATE_DIR"
-          cp flake.lock "$UPDATE_DIR/old.lock"
-          nix flake update
-        '';
-      };
-
-      packages.ci-build-flake = writeShellApplication {
-        name = "ci-build-flake";
-        inherit runtimeEnv;
-        runtimeInputs = [
-          config.packages.flake-diff
-          pkgs.just
-        ];
-        text = ''
-          if git diff --quiet -- flake.lock; then
-            echo "nothing to update"
-            exit 0
-          fi
-
-          host-store just prefetch
-          for host in server2 vps framework; do
-            echo "== $host"
-            build-host "$host"
-          done
-
-          {
-            printf 'Automated flake input update. The server2, vps and framework builds passed.\n\n'
-            flake-diff "$UPDATE_DIR/old.lock" flake.lock
-          } > "$UPDATE_DIR/body.md"
-          cat "$UPDATE_DIR/body.md"
-        '';
-      };
-
-      packages.ci-open-flake-pr = mkOpenPr {
-        name = "ci-open-flake-pr";
-        branch = "updates/flake-lock";
-        title = "chore(deps): bump flake.lock";
       };
     };
 }

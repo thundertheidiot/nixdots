@@ -1,0 +1,22 @@
+when:
+  - event: schedule
+    schedule:
+      - cron: "0 4 */2 * *"
+        timezone: Europe/Helsinki
+  - event: manual
+
+engine: microvm
+image: nixos
+
+steps:
+  - name: update packages
+    command: nix run .#ci-update-packages
+
+  - name: update flake.lock and build hosts
+    command: nix run .#ci-update-flake
+
+  - name: open pull request
+    command: nix run .#ci-open-update-pr
+
+  - name: report failed updates
+    command: nix run .#ci-report-failed

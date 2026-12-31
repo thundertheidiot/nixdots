@@ -1,8 +1,6 @@
 workflows:
   server2:
     when:
-      - event: push
-        branch: main
       - event: manual
     engine: microvm
     image: nixos

@@ -172,10 +172,7 @@
           name = "Update custom packages";
           permissions.contents = "read";
 
-          on = {
-            schedule = [ { cron = "23 4 * * *"; } ];
-            workflow_dispatch = { };
-          };
+          on.workflow_dispatch = { };
 
           concurrency = lockUpdateConcurrency;
 
@@ -480,14 +477,7 @@
           concurrency = lockUpdateConcurrency;
           permissions.contents = "read";
 
-          on = {
-            schedule = [
-              {
-                cron = "0 03 */4 * *";
-              }
-            ];
-            workflow_dispatch = { };
-          };
+          on.workflow_dispatch = { };
 
           jobs.update-lockfile.steps = [
             blocks.checkout
