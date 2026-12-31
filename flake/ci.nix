@@ -157,6 +157,41 @@
         '';
       };
 
+      packages.ci-build-package = writeShellApplication {
+        name = "ci-build-package";
+        inherit runtimeEnv;
+        runtimeInputs = [ config.packages.flake-diff ];
+        text = ''
+          read -r -a inputs <<< "''${TANGLED_INPUT_INPUTS:-}"
+          read -r -a packages <<< "''${TANGLED_INPUT_PACKAGES:-}"
+          if (( ''${#inputs[@]} == 0 || ''${#packages[@]} == 0 )); then
+            echo "set inputs and packages, both space separated"
+            exit 1
+          fi
+
+          mkdir -p "$UPDATE_DIR"
+          cp flake.lock "$UPDATE_DIR/old.lock"
+          nix flake update "''${inputs[@]}"
+
+          for package in "''${packages[@]}"; do
+            echo "== $package"
+            build ".#$package"
+          done
+
+          {
+            printf 'Flake inputs updated by the manual workflow. Built: %s\n\n' "''${packages[*]}"
+            flake-diff "$UPDATE_DIR/old.lock" flake.lock
+          } > "$UPDATE_DIR/body.md"
+          cat "$UPDATE_DIR/body.md"
+        '';
+      };
+
+      packages.ci-open-inputs-pr = mkOpenPr {
+        name = "ci-open-inputs-pr";
+        branch = "updates/manual-flake-inputs";
+        title = "chore(deps): update flake inputs";
+      };
+
       packages.ci-update-flake = writeShellApplication {
         name = "ci-update-flake";
         inherit runtimeEnv;
