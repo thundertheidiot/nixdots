@@ -210,11 +210,11 @@
         "org-defblock": "org-defblock"
       },
       "locked": {
-        "lastModified": 1798725841,
-        "narHash": "sha256-f4GcAZZrlC2TF5X9Cvp3zA4t6drpzWDnQ7t/jlEYd0Q=",
+        "lastModified": 1798726071,
+        "narHash": "sha256-SmuBGMblrUjUmdZOZS2z2q9KKPwjNW8g2GzfzSZgYlE=",
         "ref": "refs/heads/main",
-        "rev": "3126d2f1a9e568b050c98bd4cb8a8d6be43451a9",
-        "revCount": 369,
+        "rev": "b7f199b7ed29c3f83b2ff9b3804eb781066dc9b6",
+        "revCount": 370,
         "type": "git",
         "url": "https://tangled.org/thunder.meowcloud.net/emacs"
       },
