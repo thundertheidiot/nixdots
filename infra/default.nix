@@ -48,6 +48,7 @@ let
       framework.wg = "10.100.0.4";
       phone.wg = "10.100.0.6";
       delta.wg = "10.100.0.10";
+      weetile.wg = "10.100.0.11";
       uwu = {
         wg = "10.100.0.2";
         ssh.user = "root";

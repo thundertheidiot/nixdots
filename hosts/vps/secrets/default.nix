@@ -30,8 +30,8 @@
         restartUnits = [ "postfix.service" ];
       };
 
-      glance_env = {
-        sopsFile = ./glance.env;
+      dashboard_env = {
+        sopsFile = ./dashboard.env;
         format = "dotenv";
       };
 
@@ -53,6 +53,12 @@
       vaultwarden_env = {
         sopsFile = ./vaultwarden.env;
         format = "dotenv";
+      };
+
+      tranquil_env = {
+        sopsFile = ./tranquil.env;
+        format = "dotenv";
+        restartUnits = [ "tranquil-pds.service" ];
       };
 
       kissasome_env = {

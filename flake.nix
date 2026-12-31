@@ -41,6 +41,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    dashboard.url = "git+https://tangled.org/thunder.meowcloud.net/dashboard";
+    dashboard.inputs.nixpkgs.follows = "nixpkgs";
+
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -154,6 +154,26 @@
         "type": "github"
       }
     },
+    "dashboard": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798735384,
+        "narHash": "sha256-hmPSm2TJrEM/soKfm5+q1h4hXsvf99ZMvVZ9TiwOYRk=",
+        "ref": "refs/heads/main",
+        "rev": "d063a255149c3372fbd9cb01618b4175bf9519e1",
+        "revCount": 10,
+        "type": "git",
+        "url": "https://tangled.org/thunder.meowcloud.net/dashboard"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://tangled.org/thunder.meowcloud.net/dashboard"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -1778,6 +1798,7 @@
         "albedo": "albedo",
         "catppuccin": "catppuccin",
         "comin": "comin",
+        "dashboard": "dashboard",
         "disko": "disko",
         "emacs": "emacs",
         "flake-parts": "flake-parts_5",

@@ -67,6 +67,14 @@ resource "porkbun_dns_record" "wildcard" {
   content   = local.domain
 }
 
+# keeps the wildcard from catching the challenge for *.meowcloud.net
+resource "porkbun_dns_record" "acme_challenge" {
+  domain    = local.domain
+  subdomain = "_acme-challenge"
+  type      = "TXT"
+  content   = "placeholder"
+}
+
 resource "porkbun_dns_record" "mx" {
   domain    = local.domain
   subdomain = ""

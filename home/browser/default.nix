@@ -46,7 +46,7 @@ in
         };
       };
 
-      glance = "https://${osConfig.meow.dns.names.glance}";
+      dashboard = "https://${osConfig.meow.dns.names.dashboard}";
 
       policies = {
         ExtensionSettings = mapAttrs (_: v: {
@@ -58,12 +58,12 @@ in
         # new tab override reads its settings from managed storage
         "3rdparty".Extensions."newtaboverride@agenedia.com" = {
           type = "custom_url";
-          url = glance;
-          # focus the page so glance's search box takes typing
+          url = dashboard;
+          # focus the page so the dashboard's search box takes typing
           focus_website = true;
         };
 
-        Homepage.URL = glance;
+        Homepage.URL = dashboard;
       };
 
       search = {

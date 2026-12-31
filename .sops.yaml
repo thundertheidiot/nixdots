@@ -78,7 +78,7 @@ creation_rules:
           - *admin
           - *vps
           - *server
-  - path_regex: infra/wireguard/private/(phone|delta)$
+  - path_regex: infra/wireguard/private/(phone|delta|weetile)$
     key_groups:
       - age:
           - *admin
@@ -92,7 +92,7 @@ creation_rules:
       - age:
           - *admin
           - *framework
-  - path_regex: infra/wireguard/psk/(phone|delta)$
+  - path_regex: infra/wireguard/psk/(phone|delta|weetile)$
     key_groups:
       - age:
           - *admin

@@ -15,12 +15,13 @@ in
     ./dns.nix
     ./freshrss.nix
     ./gatus.nix
-    ./glance.nix
+    ./dashboard.nix
     ./jellyfin.nix
     ./monitoring
     ./nya.nix
     ./secrets
     ./static.nix
+    ./tranquil.nix
     ./mail.nix
     # ./urlwatch.nix
     ./website.nix
