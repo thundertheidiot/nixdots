@@ -73,7 +73,7 @@ in
         remotes = [
           {
             name = "origin";
-            url = "https://github.com/thundertheidiot/nixdots.git";
+            url = "https://tangled.org/thunder.meowcloud.net/nixdots";
             branches.main.name = "main";
           }
         ];
