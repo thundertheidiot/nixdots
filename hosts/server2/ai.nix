@@ -46,6 +46,8 @@ in
         mHome.themeQt = false;
         mHome.themeGtk = false;
 
+        mHome.tangled.enable = true;
+
         mHome.ai = {
           enable = true;
           claude-code.enable = false;
