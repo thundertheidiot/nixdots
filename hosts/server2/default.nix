@@ -6,8 +6,10 @@
 {
   imports = [
     ./ai.nix
+    ./backup.nix
     ./cache.nix
     ./disko.nix
+    ./disks.nix
     ./dns.nix
     ./media
     ./forgejo.nix

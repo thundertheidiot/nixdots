@@ -89,6 +89,12 @@
         format = "binary";
       };
 
+      notify_system = {
+        sopsFile = ./notify_system;
+        format = "binary";
+        restartUnits = [ "meowbot.service" ];
+      };
+
       meowbot_navidrome_token = {
         sopsFile = ./meowbot_navidrome_token;
         format = "binary";

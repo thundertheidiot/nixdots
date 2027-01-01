@@ -636,6 +636,47 @@ let
       ))
     ])
 
+    (row "Drives" false (
+      let
+        raw =
+          ids:
+          ''sum by (device) (smartctl_device_attribute{attribute_id=~"${ids}",attribute_value_type="raw"})'';
+      in
+      [
+        (size 6 4 (
+          problems "Failing SMART" [ (query "A" "count(smartctl_device_smart_status == 0)" "Drives") ]
+        ))
+        (size 6 4 (
+          problems "btrfs errors" [ (query "A" "sum(node_btrfs_device_errors_total{${node}})" "Errors") ]
+        ))
+        (size 6 4 (
+          stat "Since last backup run" "s" [
+            (query "A" ''time() - node_systemd_timer_last_trigger_seconds{${node},name="btrbk-vps.timer"}''
+              "vps"
+            )
+          ]
+        ))
+        (size 6 4 (stat "Powered on" "s" [ (query "A" "smartctl_device_power_on_seconds" "{{device}}") ]))
+        (size 12 8 (
+          panel "Drive temperatures" "celsius" [
+            (query "A" ''smartctl_device_temperature{temperature_type="current"}'' "{{device}}")
+          ]
+        ))
+        (size 12 8 (
+          panel "Reallocated and pending sectors" "short" [ (query "A" (raw "5|197") "{{device}}") ]
+        ))
+        (size 12 8 (panel "Uncorrectable errors" "short" [ (query "A" (raw "187|198") "{{device}}") ]))
+        (size 12 8 (
+          usage "SSD wear" [
+            (query "A"
+              ''100 - smartctl_device_attribute{attribute_name="Wear_Leveling_Count",attribute_value_type="value"}''
+              "{{device}}"
+            )
+          ]
+        ))
+      ]
+    ))
+
     (row "Availability" true [
       (size 12 12 (
         panel "Gatus response time" "s" [ (query "A" "gatus_results_duration_seconds" "{{name}}") ]

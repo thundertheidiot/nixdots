@@ -11,6 +11,7 @@ in
 {
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
+    ./backup.nix
     ./disko.nix
     ./dns.nix
     ./freshrss.nix

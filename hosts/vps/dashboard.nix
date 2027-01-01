@@ -82,8 +82,13 @@ in
                     unit = "percent";
                   }
                   {
-                    title = "Temperature";
+                    title = "CPU temperature";
                     query = ''max(node_thermal_zone_temp{${server2},type="x86_pkg_temp"})'';
+                    unit = "celsius";
+                  }
+                  {
+                    title = "Hottest drive";
+                    query = ''max(smartctl_device_temperature{host="server2",temperature_type="current"})'';
                     unit = "celsius";
                   }
                   {
@@ -125,6 +130,22 @@ in
                   {
                     title = "{host} needs a reboot";
                     query = "comin_need_to_reboot > 0";
+                  }
+                  {
+                    title = "SMART is failing on {device}";
+                    query = "smartctl_device_smart_status == 0";
+                  }
+                  {
+                    title = "{device} has new bad sectors or read errors";
+                    query = ''sum by (device) (delta(smartctl_device_attribute{attribute_id=~"5|187|197|198",attribute_value_type="raw"}[7d])) > 0'';
+                  }
+                  {
+                    title = "btrfs {type} errors on {device}";
+                    query = "node_btrfs_device_errors_total > 0";
+                  }
+                  {
+                    title = "VPS backup hasn't run in a day";
+                    query = ''time() - node_systemd_timer_last_trigger_seconds{name="btrbk-vps.timer"} > 26 * 3600'';
                   }
                   {
                     title = "Indexer {indexer} is unavailable";

@@ -46,9 +46,13 @@ in
       enable = true;
       accessTokenFile = config.sops.secrets.meowbot_token.path;
 
-      credentials = genAttrs' notifyHosts (
-        host: nameValuePair "notify-${host}" config.sops.secrets."notify_${host}".path
-      );
+      credentials =
+        genAttrs' notifyHosts (
+          host: nameValuePair "notify-${host}" config.sops.secrets."notify_${host}".path
+        )
+        // {
+          notify-system = config.sops.secrets.notify_system.path;
+        };
 
       settings = {
         matrix = {
@@ -91,11 +95,19 @@ in
             room = "!fYGDJQGBbWMrozvVsOPV5uwTar0gHMygVmCwNLW9Vqw";
             mention = [ "@thunder:meowcloud.net" ];
             reply_user = "@thunder:meowcloud.net";
-            sources = genAttrs notifyHosts (host: {
-              machine = host;
-              harness = "albedo";
-              token_file = "${creds}/notify-${host}";
-            });
+            sources =
+              genAttrs notifyHosts (host: {
+                machine = host;
+                harness = "albedo";
+                token_file = "${creds}/notify-${host}";
+              })
+              // {
+                system = {
+                  machine = "server2";
+                  harness = "system";
+                  token_file = "${creds}/notify-system";
+                };
+              };
           };
         };
       };
