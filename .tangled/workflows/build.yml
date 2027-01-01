@@ -10,8 +10,6 @@ workflows:
 
   vps:
     when:
-      - event: push
-        branch: main
       - event: manual
     engine: microvm
     image: nixos
