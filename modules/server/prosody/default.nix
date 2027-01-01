@@ -242,6 +242,10 @@ in
               database = "prosody.sqlite";
             };
 
+            log.info = "*syslog";
+
+            archive_expires_after = "1y";
+
             c2s_require_encryption = true;
             s2s_require_encryption = true;
 
