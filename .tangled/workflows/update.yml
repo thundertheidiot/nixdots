@@ -1,7 +1,7 @@
 when:
   - event: schedule
     schedule:
-      - cron: "0 4 */2 * *"
+      - cron: "0 4 * * *"
         timezone: Europe/Helsinki
   - event: manual
 
