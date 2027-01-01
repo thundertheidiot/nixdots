@@ -48,6 +48,9 @@
                   ];
                   mountpoint = "/nix/persist";
                 };
+                # left out of snapshots
+                "/persist/rootfs/root/.cache/nix" = { };
+                "/persist/rootfs/var/lib/prometheus2" = { };
                 # compression is filesystem wide, the first subvolume mounted decides it
                 "/tmp" = {
                   mountOptions = [ "compress=zstd" ];
