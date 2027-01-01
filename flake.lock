@@ -1060,11 +1060,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798760591,
-        "narHash": "sha256-jOrNl9fYXP0rLqCju0OXJgtxDnHOeHetOtlMVkNBD/s=",
+        "lastModified": 1798809387,
+        "narHash": "sha256-dTgbe27MbdKSGj3TY7WUQ+EOZMaWcvDrEqvBUf2wjb8=",
         "ref": "refs/heads/main",
-        "rev": "9d584a3e5d053cc964dcfa86586ebc639abe2fb1",
-        "revCount": 25,
+        "rev": "0a394483687ad47722662d4931a8eb76e4b94da0",
+        "revCount": 26,
         "type": "git",
         "url": "https://tangled.org/thunder.meowcloud.net/meowbot"
       },
