@@ -8,6 +8,7 @@
 let
   inherit (lib)
     attrNames
+    concatStringsSep
     genAttrs
     getExe
     mapAttrs
@@ -34,7 +35,20 @@ in
 {
   config = mkMerge [
     # sdX changes between boots, these names end up in metrics and alerts
-    { systemd.tmpfiles.rules = mapAttrsToList (name: id: "L+ /dev/${name} - - - - ${id}") drives; }
+    {
+      systemd.services.drive-names = rec {
+        script = concatStringsSep "\n" (mapAttrsToList (name: id: "ln -sfn ${id} /dev/${name}") drives);
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+        };
+        requiredBy = [
+          "smartd.service"
+          "prometheus-smartctl-exporter.service"
+        ];
+        before = requiredBy;
+      };
+    }
     {
       services.btrfs.autoScrub = {
         enable = true;
@@ -58,7 +72,7 @@ in
             '';
           in
           # short test on sundays, long on the 15th, warn when reallocated or uncorrectable counts grow
-          "-a -R 5! -R 187! -s (S/../../7/05|L/../15/./05) -m <nomailer> -M exec ${warn} -M diminishing";
+          "-d removable -a -R 5! -R 187! -s (S/../../7/05|L/../15/./05) -m <nomailer> -M exec ${warn} -M diminishing";
       };
     }
     {
