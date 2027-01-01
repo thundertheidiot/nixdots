@@ -1000,11 +1000,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798755368,
-        "narHash": "sha256-69pTFBY7iXVTuBpG1dLH2hIOwHlSBmv+UjSwXb3qzvY=",
+        "lastModified": 1798816506,
+        "narHash": "sha256-AVlK0E+hxHcffc1sh5a5ID3ch1ILSODT5lkAsCUbN1U=",
         "ref": "refs/heads/main",
-        "rev": "2fb11f8059bec95b80db8c679cd05b060aa75413",
-        "revCount": 122,
+        "rev": "00669e01e941e2993a3b6f2ecc460743102402d2",
+        "revCount": 125,
         "type": "git",
         "url": "https://tangled.org/thunder.meowcloud.net/japanese-trainer"
       },
