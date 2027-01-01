@@ -155,6 +155,11 @@
             echo >> "$body"
             flake-diff "$UPDATE_DIR/old.lock" flake.lock >> "$body"
           fi
+
+          # cached before the merge, comin starts building right after it
+          if ! push-host vps; then
+            echo "- vps cachix push" >> "$UPDATE_DIR/failed"
+          fi
           cat "$body"
         '';
       };

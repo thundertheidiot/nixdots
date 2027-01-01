@@ -1,5 +1,4 @@
 {
-  pkgs,
   config,
   lib,
   ...
@@ -39,13 +38,6 @@
 
     powerManagement.powertop.enable = true;
 
-    hardware.graphics.enable = true;
-    hardware.graphics.extraPackages = with pkgs; [
-      intel-media-driver
-      intel-vaapi-driver
-      libvdpau-va-gl
-    ];
-
     networking.networkmanager.enable = true;
     networking.firewall.trustedInterfaces = lib.mkForce [ "lo" ];
     networking.firewall.allowedTCPPorts = [
@@ -69,8 +61,6 @@
 
       impermanence.enable = true;
       impermanence.persist = "/nix/persist";
-
-      gpu = "intel";
 
       ssh.rootKey = true;
 

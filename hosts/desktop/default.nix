@@ -70,7 +70,6 @@
       home.stateVersion = "26.11";
       mHome.browser.firefox.enable = true;
       mHome.lang.latex = true;
-      mHome.lang.haskell = false;
       meowEmacs.enable = true;
       meowEmacs.package = "emacs-pwayl";
 

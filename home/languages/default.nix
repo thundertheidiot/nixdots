@@ -27,6 +27,7 @@ in
     "lua"
     "c_cxx"
     "c_sharp"
+    "omnisharp"
     "python"
     "bash"
     "web"
@@ -52,7 +53,6 @@ in
       (mkIf config.mHome.setup.fullLanguages {
         mHome.lang = enAll [
           "nix"
-          "haskell"
           "rust"
           "lua"
           "c_cxx"
@@ -92,8 +92,10 @@ in
             ])
             (mkIf cfg.c_sharp [
               dotnetCorePackages.sdk_8_0
-              omnisharp-roslyn # lsp
               csharpier
+            ])
+            (mkIf cfg.omnisharp [
+              omnisharp-roslyn # lsp
             ])
             (mkIf cfg.bash [
               bash-language-server

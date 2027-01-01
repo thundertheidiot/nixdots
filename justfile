@@ -8,7 +8,7 @@ prefetch:
 _build host:
 	@nix build .#nixosConfigurations.{{host}}.config.system.build.toplevel --print-out-paths --accept-flake-config --show-trace
 
-cached_hosts := "framework server2 vps"
+cached_hosts := "vps"
 cache:
   #!/usr/bin/env bash
   set -euo pipefail

@@ -10,6 +10,8 @@ let
   inherit (config.meow.dns) names;
   inherit (config.meow.server.cluster) services;
   port = 8090;
+  prometheus = "http://127.0.0.1:${toString config.services.prometheus.port}";
+  server2 = ''host="server2",job="node"'';
 
   # internal address first, public one as a secondary link when both exist
   link =
@@ -55,6 +57,42 @@ in
                 # / is a tmpfs
                 disks = [ "/nix" ];
               }
+              {
+                type = "prometheus";
+                title = "server2";
+                url = prometheus;
+                rows = [
+                  {
+                    title = "CPU";
+                    query = ''100 * (1 - avg(rate(node_cpu_seconds_total{${server2},mode="idle"}[5m])))'';
+                    unit = "percent";
+                  }
+                  {
+                    title = "RAM";
+                    query = "100 * (1 - node_memory_MemAvailable_bytes{${server2}} / node_memory_MemTotal_bytes{${server2}})";
+                    unit = "percent";
+                  }
+                  {
+                    title = "{disk}";
+                    query =
+                      let
+                        disks = ''{${server2},mountpoint=~"/mnt/[^/]+"}'';
+                      in
+                      ''sort(label_replace(100 * (1 - node_filesystem_avail_bytes${disks} / node_filesystem_size_bytes${disks}), "disk", "$1", "mountpoint", "/mnt/(.*)"))'';
+                    unit = "percent";
+                  }
+                  {
+                    title = "Temperature";
+                    query = ''max(node_thermal_zone_temp{${server2},type="x86_pkg_temp"})'';
+                    unit = "celsius";
+                  }
+                  {
+                    title = "Uptime";
+                    query = "time() - node_boot_time_seconds{${server2}}";
+                    unit = "seconds";
+                  }
+                ];
+              }
             ];
           }
           {
@@ -63,6 +101,40 @@ in
               {
                 type = "search";
                 autofocus = true;
+              }
+              {
+                # not shown when there's nothing wrong
+                type = "prometheus";
+                title = "Needs attention";
+                title-url = "https://${names.grafana}";
+                url = prometheus;
+                problems = true;
+                rows = map (row: row // { unit = "none"; }) [
+                  {
+                    title = "{name} failed on {host}";
+                    query = ''node_systemd_unit_state{job="node",state="failed"} == 1'';
+                  }
+                  {
+                    title = "comin {step} failed on {host}";
+                    query = ''label_replace({__name__=~"comin_last_.*_failed"}, "step", "$1", "__name__", "comin_last_(.*)_failed") > 0'';
+                  }
+                  {
+                    title = "comin is suspended on {host}";
+                    query = "comin_is_suspended > 0";
+                  }
+                  {
+                    title = "{host} needs a reboot";
+                    query = "comin_need_to_reboot > 0";
+                  }
+                  {
+                    title = "Indexer {indexer} is unavailable";
+                    query = "prowlarr_indexer_unavailable > 0";
+                  }
+                  {
+                    title = "No metrics from {job} at {instance}";
+                    query = "up == 0";
+                  }
+                ];
               }
               {
                 type = "bookmarks";
@@ -92,6 +164,11 @@ in
                   {
                     title = "Services";
                     links = [
+                      {
+                        title = "Mail";
+                        url = "https://${config.mailserver.fqdn}";
+                        icon = "mdi:email";
+                      }
                       (link "albedo" "Albedo" "mdi:creation")
                       (link "japanese" "Japanese trainer" "mdi:ideogram-cjk")
                       (link "forgejo" "Forgejo" "di:forgejo")
