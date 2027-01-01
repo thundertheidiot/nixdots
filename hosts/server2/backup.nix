@@ -12,7 +12,6 @@ let
   targets = [
     "/mnt/4tb/backups/vps"
     "/mnt/2tb/backups/vps"
-    "/mnt/ssd2/backups/vps"
   ];
 in
 {
