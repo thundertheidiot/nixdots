@@ -21,7 +21,6 @@ in
         obs = mkEnOpt "OBS";
         kdenlive = mkEnOpt "Kdenlive";
         godot = mkEnOpt "Godot";
-        gimp = mkEnOpt "Gimp";
 
         # im
         signal = mkEnOpt "Signal";
@@ -33,7 +32,6 @@ in
         speedcrunch = mkEnOpt "Speedcrunch";
         anki = mkEnOpt "Anki";
 
-        freetube = mkEnOpt "Youtube client";
         ansel = mkEnOpt "Ansel";
       };
     };
@@ -63,12 +61,9 @@ in
           (mkIf cfg.blender pkgs.blender)
           (mkIf cfg.kdenlive kdePackages.kdenlive)
           (mkIf cfg.godot godot)
-          (mkIf cfg.gimp gimp3)
 
           (mkIf cfg.libreoffice libreoffice)
           (mkIf cfg.speedcrunch speedcrunch)
-
-          (mkIf cfg.freetube freetube)
           (mkIf cfg.ansel ansel)
         ];
 

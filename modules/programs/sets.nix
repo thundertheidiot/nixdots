@@ -46,9 +46,6 @@ in
           "obs"
           # "kdenlive"
           "godot"
-          "gimp"
-
-          # "freetube"
           # "ansel"
         ];
 
@@ -62,7 +59,6 @@ in
         meow.program = enAll [
           "gajim"
           "discord"
-          "gimp"
         ];
 
         home-manager.sharedModules = [
