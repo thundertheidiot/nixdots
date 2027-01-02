@@ -37,9 +37,13 @@
             git -c user.name=spindle -c user.email=spindle@meowcloud.net commit -m "$title"
             git push --force "$TANGLED_REPO_URL" "HEAD:refs/heads/$branch"
 
-            if pull=$(tangled pull view --no-patch --template json | jq -er .uri); then
-              tangled pull resubmit "$pull" --head HEAD
-              tangled pull edit "$pull" --body - < "$UPDATE_DIR/body.md"
+            if pull=$(tangled pull view --no-patch --template json); then
+              uri=$(jq -er .uri <<< "$pull")
+              tangled pull resubmit "$uri" --head HEAD
+              # edit fails if nothing changes
+              if [[ $(jq -r .value.body.text <<< "$pull") != "$(< "$UPDATE_DIR/body.md")" ]]; then
+                tangled pull edit "$uri" --body - < "$UPDATE_DIR/body.md"
+              fi
             else
               tangled pull create --from "$branch" --to "$TANGLED_REPO_DEFAULT_BRANCH" \
                 --title "$title" --body - < "$UPDATE_DIR/body.md"
