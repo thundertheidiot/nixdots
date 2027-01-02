@@ -14,7 +14,6 @@ in
 {
   imports = [
     ./skills.nix
-    ./opencode.nix
     ./claude-code.nix
     ./playwright-mcp
     ./ghidra-mcp

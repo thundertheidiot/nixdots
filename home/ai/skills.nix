@@ -20,7 +20,6 @@ in
   config = {
     programs.albedo.skills = skills;
     programs.claude-code.skills = skills;
-    programs.opencode.skills = skills;
 
     mHome.ai.skills.work-with = ./work-with.md;
   };

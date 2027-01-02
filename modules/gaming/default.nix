@@ -60,7 +60,6 @@ in
             twenty-fortyeight
           ]
         ))
-        protontricks
       ];
     })
     (lib.mkIf (cfg.enable) {

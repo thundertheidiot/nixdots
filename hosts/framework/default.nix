@@ -25,7 +25,6 @@
 
   users.users.thunder = {
     initialPassword = "password";
-    extraGroups = [ "docker" ];
   };
 
   powerManagement.enable = true;
@@ -67,8 +66,6 @@
     enable = true;
   };
 
-  virtualisation.docker.enable = true;
-
   swapDevices = [
     {
       device = "/mnt/storage/swapfile";
@@ -87,14 +84,11 @@
 
       mHome.ai.enable = true;
       mHome.ai.albedo.enable = true;
-      mHome.ai.opencode.enable = true;
       mHome.tangled.enable = true;
 
       meowEmacs.package = "emacs-pwayl";
 
       home.packages = with pkgs; [
-        distrobox
-
         mpkgs.glide
         mpkgs.helium
         mpkgs.photocraft
@@ -147,8 +141,6 @@
     school.packetTracer = false;
 
     ssh.rootKey = true;
-
-    virtualization.enable = true;
 
     keyboard = {
       enable = true;

@@ -35,12 +35,8 @@
     "e2fs"
   ];
 
-  virtualisation.docker.enable = true;
-
   time.timeZone = "Europe/Helsinki";
   networking.hostName = "desktop";
-
-  programs.corectrl.enable = true;
 
   # hardware.amdgpu.overdrive.enable = true;
   # hardware.amdgpu.overdrive.ppfeaturemask = "0xffffffff";
@@ -74,7 +70,6 @@
       meowEmacs.package = "emacs-pwayl";
 
       mHome.ai.enable = true;
-      mHome.ai.opencode.enable = true;
       mHome.ai.albedo.enable = true;
       mHome.tangled.enable = true;
 
@@ -123,7 +118,6 @@
     gaming.enable = true;
     gaming.emulation = true;
     gaming.games = [
-      "duckgame"
       "minecraft"
     ];
 
@@ -136,8 +130,6 @@
     school.lmath = false;
 
     gpu = "amd";
-
-    virtualization.enable = true;
 
     keyboard.enable = false;
 
@@ -249,9 +241,6 @@
   hardware.keyboard.qmk.enable = true;
 
   environment.systemPackages = with pkgs; [
-    distrobox
-    opencode
-
     mpkgs.helium
     sable-desktop
     mpkgs.photocraft
@@ -259,7 +248,6 @@
     wineWow64Packages.staging
     gdb
 
-    gnuplot
     gh
 
     easyeffects
@@ -268,8 +256,6 @@
     grayjay
 
     syncthing
-
-    krita
 
     android-tools
 
