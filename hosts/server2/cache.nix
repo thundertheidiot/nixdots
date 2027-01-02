@@ -22,6 +22,7 @@ in
     };
 
     nix.settings = {
+      secret-key-files = [ config.sops.secrets.harmonia_key.path ];
       min-free = 20 * 1024 * 1024 * 1024;
       max-free = 40 * 1024 * 1024 * 1024;
     };
